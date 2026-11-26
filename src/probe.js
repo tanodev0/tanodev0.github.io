@@ -3,8 +3,10 @@ import * as THREE from "three";
 const COLORS = { ink: 0x0f1522, line: 0x2a3550, wire: 0x8a93a8, ray: 0x6cb6ff, hit: 0xf2b544 };
 
 /**
- * Hero: una malla en wireframe con eliminación de líneas ocultas que un rayo
- * va sondeando. Sigue al cursor; si nadie lo mueve, barre la malla solo.
+ * Fondo de toda la página: una cuadrícula en perspectiva que avanza con el
+ * scroll. En el hero, además, una malla en wireframe con eliminación de líneas
+ * ocultas que un rayo va sondeando; sigue al cursor y, si nadie lo mueve,
+ * barre la malla solo. Al salir del hero la malla se desvanece.
  */
 export function createProbe(canvas, panel, { reduced }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -97,8 +99,26 @@ export function createProbe(canvas, panel, { reduced }) {
     out.dist.textContent = hit.distance.toFixed(3);
   }
 
+  let appear = 1;        // aparición inicial de las aristas (0 → 1)
+  let lastDrawn = "";
+
   function frame(t) {
     const s = t / 1000;
+    // 1 en el hero, 0 cuando ya se ha bajado un 70 % de pantalla.
+    const heroVis = Math.max(0, 1 - scrollY / (innerHeight * 0.7));
+    grid.position.z = (scrollY * 0.006) % 1;   // el suelo avanza con el scroll
+    object.visible = heroVis > 0;
+    wireMat.opacity = wireMat.userData.max * appear * heroVis;
+    // Fuera del hero solo se ve la cuadrícula: se repinta si cambia el scroll.
+    if (!object.visible) {
+      for (const o of [ray, tri, normal, dot]) o.visible = false;
+      const key = `${scrollY}|${canvas.clientWidth}x${canvas.clientHeight}`;
+      if (key === lastDrawn) return;
+      lastDrawn = key;
+      renderer.render(scene, camera);
+      return;
+    }
+    lastDrawn = "";
     // La cámara se coloca antes de proyectar nada: con la matriz de vista sin
     // actualizar, project() divide entre w = 0 y devuelve NaN.
     camera.position.x = pointer.x * 0.35;
@@ -113,36 +133,34 @@ export function createProbe(canvas, panel, { reduced }) {
     object.rotation.set(s * 0.11, s * 0.17, 0);
     object.updateMatrixWorld();
     probe();
+    for (const o of [ray, tri, normal, dot]) o.visible &&= heroVis > 0.35;
     renderer.render(scene, camera);
   }
 
   if (reduced) {
     // Un único fotograma fijo, con un impacto visible.
     lastUserMove = Infinity;
-    wireMat.opacity = wireMat.userData.max;
     camera.lookAt(0, 0, 0);
     camera.updateMatrixWorld();
     const p = object.position.clone().project(camera);
     pointer.set(p.x + 0.05, p.y + 0.12);
     target.copy(pointer);
-    frame(4000);
-    new ResizeObserver(() => frame(4000)).observe(canvas);
+    const still = () => requestAnimationFrame(() => frame(4000));
+    still();
+    new ResizeObserver(still).observe(canvas);
+    addEventListener("scroll", still, { passive: true });
     return;
   }
 
-  let running = false;
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting === running) return;
-    running = e.isIntersecting;
-    renderer.setAnimationLoop(running ? frame : null);
-  }).observe(canvas);
+  // El navegador ya pausa requestAnimationFrame en pestañas ocultas.
+  renderer.setAnimationLoop(frame);
 
   // Entrada: las aristas aparecen.
-  wireMat.opacity = 0;
+  appear = 0;
   const start = performance.now();
   (function fade() {
     const k = Math.min((performance.now() - start) / 1400, 1);
-    wireMat.opacity = wireMat.userData.max * (1 - Math.pow(1 - k, 3));
+    appear = 1 - Math.pow(1 - k, 3);
     if (k < 1) requestAnimationFrame(fade);
   })();
 }
