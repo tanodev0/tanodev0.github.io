@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-const COLORS = { ink: 0x0f1522, line: 0x2a3550, wire: 0x8a93a8, ray: 0x6cb6ff, hit: 0xf2b544 };
+const COLORS = { ink: 0x000000, line: 0x2c2c2e, wire: 0x86868b, ray: 0x2997ff, hit: 0xf2b544 };
 
 /**
  * Fondo de toda la página: una cuadrícula en perspectiva que avanza con el

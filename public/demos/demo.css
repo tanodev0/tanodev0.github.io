@@ -1,17 +1,17 @@
 /* Estilo común de las demos (cada demo es una página aislada dentro de un iframe). */
-@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Hanken+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 :root {
-  --ink: #0F1522;
-  --surface: #172033;
-  --line: #2A3550;
-  --bone: #E8E4DA;
-  --muted: #8A93A8;
-  --ray: #6CB6FF;
+  --ink: #000000;
+  --surface: #1D1D1F;
+  --line: #38383A;
+  --bone: #F5F5F7;
+  --muted: #86868B;
+  --ray: #2997FF;
   --hit: #F2B544;
-  --display: "Big Shoulders Display", "Arial Narrow", sans-serif;
-  --body: "Hanken Grotesk", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --display: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --body: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--ink); color: var(--bone); font: 400 15px/1.5 var(--body); }
@@ -21,18 +21,18 @@ a { color: var(--ray); }
 
 /* Barra superior de la demo: título, controles y nota de cómo corre */
 .demo-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-.demo-bar h1 { margin: 0; font: 800 22px/1 var(--display); text-transform: uppercase; }
+.demo-bar h1 { margin: 0; font: 700 19px/1 var(--display); letter-spacing: -0.03em; }
 .demo-bar .note { font: 400 12px var(--mono); color: var(--muted); margin-left: auto; }
 .demo-stage { flex: 1; min-height: 0; display: grid; place-items: center; position: relative; overflow: hidden; }
 .demo-stage canvas { max-width: 100%; max-height: 100%; display: block; image-rendering: auto; }
 
 button, select, .btn {
   font: 500 13px var(--mono); color: var(--bone); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 980px; padding: 6px 14px; cursor: pointer;
 }
 button:hover, select:hover { border-color: var(--ray); }
-button.primary { background: var(--bone); color: var(--ink); border-color: var(--bone); font-weight: 600; }
-button.primary:hover { background: var(--hit); border-color: var(--hit); }
+button.primary { background: var(--ray); color: #fff; border-color: var(--ray); font-weight: 600; }
+button.primary:hover { background: #0077ED; border-color: #0077ED; }
 
 /* Terminal para programas de consola */
 .term { width: 100%; height: 100%; overflow: auto; padding: 16px; font: 400 14px/1.45 var(--mono); white-space: pre-wrap; color: var(--bone); }
@@ -43,6 +43,6 @@ button.primary:hover { background: var(--hit); border-color: var(--hit); }
 
 /* Pantalla de carga */
 .loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; background: var(--ink); font: 400 13px var(--mono); color: var(--muted); }
-.loading strong { font: 800 28px var(--display); color: var(--bone); text-transform: uppercase; }
+.loading strong { font: 700 28px var(--display); letter-spacing: -0.04em; color: var(--bone); }
 .loading .bar { width: 220px; height: 2px; background: var(--line); margin: 0 auto; overflow: hidden; }
 .loading .bar i { display: block; height: 100%; width: 0; background: var(--ray); transition: width 0.2s; }
