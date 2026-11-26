@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Musamy · demo</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    .demo-bar label.btn { display: inline-flex; align-items: center; }
+    .demo-bar input[type=file] { display: none; }
+    .hint { font: 400 12px var(--mono); color: var(--muted); }
+    .hint kbd { font: inherit; color: var(--bone); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+    #canvas { outline: none; }
+    .start { position: absolute; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; background: rgb(15 21 34 / 0.82); }
+    .start p { margin: 0; color: var(--muted); font: 400 13px var(--mono); }
+    .start button { font-size: 16px; padding: 12px 22px; }
+    [hidden] { display: none !important; }
+  </style>
+  <script src="../esc.js"></script>
+</head>
+<body>
+  <header class="demo-bar">
+    <h1>Musamy</h1>
+    <select id="song" aria-label="Canción de ejemplo">
+      <option value="nocturno.mid">Nocturno (4 instrumentos)</option>
+      <option value="groove.mid">Groove (con batería)</option>
+    </select>
+    <label class="btn" for="file">Abrir .mid</label>
+    <input id="file" type="file" accept=".mid,.midi,audio/midi" />
+    <span class="hint"><kbd>Espacio</kbd> reproduce · <kbd>H</kbd> ayuda · clic en un instrumento para silenciarlo · <kbd>⌘</kbd>+arrastrar dibuja notas</span>
+    <span class="note">Python real en el navegador con Pyodide + pygame-ce</span>
+  </header>
+
+  <main class="demo-stage">
+    <canvas id="canvas" width="1400" height="860" tabindex="0" aria-label="Musamy: piano roll con las notas cayendo sobre un teclado"></canvas>
+    <div class="start" hidden>
+      <p>Musamy está listo. El sonido sale de un sintetizador WebAudio en lugar de FluidSynth.</p>
+      <button class="primary" type="button">Pulsa para empezar</button>
+    </div>
+    <div class="loading" role="status">
+      <strong>Musamy</strong>
+      <span class="msg">Descargando Python (Pyodide)…</span>
+      <div class="bar"><i></i></div>
+    </div>
+  </main>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

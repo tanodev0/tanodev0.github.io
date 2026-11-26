@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sprout — demo</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    .sp { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .sp > section { min-height: 0; display: flex; flex-direction: column; }
+    .sp > section + section { border-left: 1px solid var(--line); }
+    .term { flex: 1; min-height: 0; }
+    .term .muted { color: var(--muted); }
+    .term .ok { color: var(--ray); }
+    .term-input span { color: var(--muted); font: 400 14px var(--mono); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+    .chips button { font-size: 12px; padding: 4px 10px; }
+    .label { font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 6px; }
+    .tree { list-style: none; margin: 0; padding: 0 16px 8px; font: 400 13px/1.7 var(--mono); }
+    .tree button { all: unset; cursor: pointer; color: var(--bone); padding: 0 6px; border-radius: 4px; }
+    .tree button:hover, .tree button[aria-current="true"] { background: var(--surface); color: var(--hit); }
+    .tree button:focus-visible { outline: 2px solid var(--hit); }
+    .tree .dir { color: var(--ray); }
+    .tree .muted { color: var(--muted); }
+    .viewer { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 12px 16px 16px; border-top: 1px solid var(--line); font: 400 13px/1.5 var(--mono); white-space: pre; color: var(--bone); }
+    .empty { color: var(--muted); font: 400 13px var(--mono); padding: 0 16px; }
+    @media (max-width: 760px) {
+      .sp { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+      .sp > section + section { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+  <script src="../esc.js"></script>
+</head>
+<body>
+  <header class="demo-bar">
+    <h1>sprout</h1>
+    <span class="note">Simulación con las plantillas reales extraídas del script</span>
+  </header>
+
+  <main class="sp demo-stage" style="display:grid;place-items:stretch">
+    <section aria-label="Terminal">
+      <div class="term" id="term" role="log" aria-live="polite"></div>
+      <div class="chips" aria-label="Comandos de ejemplo">
+        <button data-cmd="sprout mi-api py">sprout mi-api py</button>
+        <button data-cmd="sprout motor rs">sprout motor rs</button>
+        <button data-cmd="sprout landing html">sprout landing html</button>
+        <button data-cmd="sprout --langs">--langs</button>
+        <button data-cmd="sprout --help">--help</button>
+      </div>
+      <form class="term-input" id="form">
+        <span aria-hidden="true">~ $</span>
+        <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Comando" placeholder="sprout <nombre> <lenguaje>" />
+      </form>
+    </section>
+    <section aria-label="Proyecto generado">
+      <div class="label" id="tree-label">Proyecto generado</div>
+      <ul class="tree" id="tree"><li class="empty">Ejecuta un comando para ver los ficheros que crea sprout.</li></ul>
+      <pre class="viewer" id="viewer" tabindex="0" aria-label="Contenido del fichero"></pre>
+    </section>
+    <div class="loading" id="loading"><strong>sprout</strong><span>Cargando plantillas…</span></div>
+  </main>
+
+  <script type="module">
+    const $ = (id) => document.getElementById(id);
+    const term = $("term"), input = $("cmd"), tree = $("tree"), viewer = $("viewer");
+    const DESKTOP = "~/Desktop";
+    const created = new Set();   // carpetas ya creadas en esta sesión
+    const history = [];
+    let hIdx = 0;
+
+    const data = await fetch("templates.json").then((r) => r.json());
+    $("loading").remove();
+
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+    function print(text, cls = "") {
+      const div = document.createElement("div");
+      if (cls) div.className = cls;
+      div.textContent = text;
+      term.append(div);
+      term.scrollTop = term.scrollHeight;
+    }
+
+    // Expansión de una heredoc sin comillas, como hace bash.
+    const expand = (s, vars) => s
+      .replace(/\\([`$\\])/g, "\u0000$1")
+      .replace(/\$(\w+)/g, (m, v) => (v in vars ? vars[v] : m))
+      .replace(/\u0000(.)/g, "$1");
+
+    function sprout(args) {
+      const [name, lang] = args;
+      if (name === "-h" || name === "--help") return print(expand(data.usage, { SPROUT_VERSION: data.version }));
+      if (name === "--version") return print(`sprout ${data.version}`);
+      if (name === "--langs") return print(data.langs.join(" "));
+      if (!name || !name.trim()) {
+        print("Error: you must provide a project name.", "err");
+        return print("Usage: sprout <project-name> [language]", "err");
+      }
+
+      const dest = `${DESKTOP}/${name}`;
+      const existed = created.has(name);
+      if (existed) print(`Note: folder '${dest}' already exists. Opening it as-is.`, "muted");
+      else print(`Created folder: ${dest}`);
+      created.add(name);
+
+      const files = [];
+      let code = "";
+      if (lang && lang.trim()) {
+        code = lang.toLowerCase();
+        code = data.aliases[code] ?? code;
+        const t = data.templates[code];
+        if (!t) {
+          print(`Note: language '${lang}' not recognized. No template generated.`, "muted");
+          print(`Supported: ${data.langs.join(" ")}`, "muted");
+          code = "";
+        } else {
+          const vars = { NAME: name };
+          for (const f of t.files) files.push({ path: f.path.replace("$NAME", name), content: f.expand ? expand(f.content, vars) : f.content });
+          files.push({ path: "README.md", content: expand(data.readme, { NAME: name, SPROUT_REPO: data.repo, lang: code, run_hint: t.run }) + "\n" });
+          print(`Generated '${code}' template in: ${dest}`, "ok");
+        }
+      }
+
+      if (existed) print("Note: already inside a git repository; skipping git init.", "muted");
+      else {
+        const family = data.gitignore.familyOf[(lang || "").toLowerCase()] ?? "";
+        files.push({ path: ".gitignore", content: data.gitignore.base + (data.gitignore.families[family] ?? "") });
+        print("Initialized git repository with .gitignore", "ok");
+      }
+      print(`# Aquí sprout abriría el proyecto en tu editor: code ${dest}`, "muted");
+      if (files.length) showTree(name, files, !existed);
+    }
+
+    function showTree(name, files, git) {
+      files.sort((a, b) => a.path.localeCompare(b.path));
+      $("tree-label").textContent = `${DESKTOP}/${name}`;
+      tree.innerHTML = "";
+      const li = (html) => { const el = document.createElement("li"); el.innerHTML = html; tree.append(el); return el; };
+      li(`<span class="dir">${esc(name)}/</span>`);
+      if (git) li(`&nbsp;&nbsp;<span class="muted">.git/</span>`);
+      const dirs = new Set();
+      for (const f of files) {
+        const parts = f.path.split("/");
+        if (parts.length > 1 && !dirs.has(parts[0])) {
+          dirs.add(parts[0]);
+          li(`&nbsp;&nbsp;<span class="dir">${esc(parts[0])}/</span>`);
+        }
+        const el = li(`${"&nbsp;&nbsp;".repeat(parts.length)}<button type="button">${esc(parts.at(-1))}</button>`);
+        el.querySelector("button").addEventListener("click", (e) => open(f, e.currentTarget));
+      }
+      const main = files.find((f) => f.path !== "README.md" && f.path !== ".gitignore") ?? files[0];
+      open(main, [...tree.querySelectorAll("button")].find((b) => b.textContent === main.path.split("/").at(-1)));
+    }
+
+    function open(file, btn) {
+      tree.querySelectorAll("button").forEach((b) => b.removeAttribute("aria-current"));
+      btn?.setAttribute("aria-current", "true");
+      viewer.textContent = file.content;
+      viewer.scrollTop = 0;
+    }
+
+    function run(line) {
+      print(`~ $ ${line}`, "in");
+      const words = line.trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      if (words[0] === "clear") { term.innerHTML = ""; return; }
+      if (words[0] !== "sprout") {
+        print(`Esta terminal solo entiende sprout. Prueba: sprout mi-proyecto py`, "err");
+        return;
+      }
+      sprout(words.slice(1));
+    }
+
+    $("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const line = input.value;
+      input.value = "";
+      if (line.trim()) { history.push(line); hIdx = history.length; }
+      run(line);
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" && hIdx > 0) { input.value = history[--hIdx]; e.preventDefault(); }
+      if (e.key === "ArrowDown") { hIdx = Math.min(hIdx + 1, history.length); input.value = history[hIdx] ?? ""; e.preventDefault(); }
+    });
+    document.querySelectorAll("[data-cmd]").forEach((b) => b.addEventListener("click", () => { run(b.dataset.cmd); input.focus(); }));
+
+    print(`sprout ${data.version} · ${data.langs.length} lenguajes`, "muted");
+    print("Escribe un comando o pulsa uno de los ejemplos.", "muted");
+    run("sprout mi-api py");
+    input.focus();
+  </script>
+</body>
+</html>

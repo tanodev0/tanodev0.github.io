@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SDL3_r3d · demo</title>
+  <link rel="stylesheet" href="../demo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F1522'/><path d='M6 26 L26 6' stroke='%236CB6FF' stroke-width='3'/><circle cx='26' cy='6' r='4' fill='%23F2B544'/></svg>" />
+  <style>
+    .demo-bar p { margin: 0; color: var(--muted); font-size: 13px; }
+    .demo-bar label { font: 500 12px var(--mono); color: var(--muted); display: flex; gap: 8px; align-items: center; }
+    /* Las ventanas de los ejemplos son redimensionables: SDL toma el tamaño del canvas
+       y los ejemplos se adaptan, así que el canvas ocupa todo el escenario. */
+    .demo-stage { display: block; }
+    .demo-stage canvas { width: 100% !important; height: 100% !important; max-width: none; max-height: none; cursor: grab; touch-action: none; }
+    .demo-stage canvas:focus-visible { outline-offset: -2px; }
+    .demo-stage canvas:active { cursor: grabbing; }
+  </style>
+  <script src="../esc.js"></script>
+</head>
+<body>
+  <header class="demo-bar">
+    <h1>SDL3_r3d</h1>
+    <label>Ejemplo
+      <select id="example" aria-label="Ejemplo de SDL3_r3d">
+        <option value="solarsystem">Sistema solar</option>
+        <option value="meshes">Mallas</option>
+        <option value="plot">Gráfica de funciones</option>
+        <option value="cubes">Cubos</option>
+        <option value="custommesh">Malla propia</option>
+        <option value="showaxes">Ejes y superficie</option>
+      </select>
+    </label>
+    <p id="controls"></p>
+    <span class="note">C + SDL3 sin shaders → WebAssembly</span>
+  </header>
+  <main class="demo-stage">
+    <canvas id="canvas" tabindex="0" aria-label="Escena 3D dibujada en la CPU por SDL3_r3d"></canvas>
+    <div class="loading" id="loading"><strong>Cargando</strong><span>Descargando el ejemplo compilado…</span><div class="bar"><i id="progress"></i></div></div>
+  </main>
+  <script type="module">
+    // Controles traducidos del comentario de cabecera de cada examples/*.c.
+    const CONTROLS = {
+      solarsystem: "Arrastra para orbitar · rueda para zoom · Espacio pausa o reanuda.",
+      meshes: "Arrastra para orbitar · rueda para zoom · C ocultación de caras traseras · L iluminación · W alambre.",
+      plot: "1–4 elige función · W alambre · + / − más o menos muestras · arrastra para orbitar · rueda para zoom.",
+      cubes: "Arrastra para orbitar · rueda para zoom · C ocultación de caras traseras.",
+      custommesh: "Arrastra para orbitar · rueda para zoom · W alambre.",
+      showaxes: "Arrastra para orbitar · rueda para zoom · F alterna superficie rellena y alambre.",
+    };
+
+    const params = new URLSearchParams(location.search);
+    const ex = CONTROLS[params.get("ex")] ? params.get("ex") : "solarsystem";
+    const select = document.getElementById("example");
+    const canvas = document.getElementById("canvas");
+    select.value = ex;
+    document.getElementById("controls").textContent = CONTROLS[ex];
+
+    // Cambiar de ejemplo recarga la página: cada ejemplo es su propio módulo WASM.
+    select.addEventListener("change", () => {
+      params.set("ex", select.value);
+      location.search = params.toString();
+    });
+
+    canvas.addEventListener("pointerdown", () => canvas.focus());
+    // Que la rueda haga zoom en la escena y no desplace la página.
+    canvas.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+
+    const { default: createExample } = await import(`./${ex}.js`);
+    await createExample({
+      canvas,
+      print: (s) => console.log(s),
+      printErr: (s) => console.warn(s),
+      setStatus: (s) => {
+        const m = /\((\d+(?:\.\d+)?)\/(\d+)\)/.exec(s);
+        if (m) document.getElementById("progress").style.width = `${(100 * m[1]) / m[2]}%`;
+      },
+    });
+    document.getElementById("loading").remove();
+    canvas.focus();
+  </script>
+</body>
+</html>

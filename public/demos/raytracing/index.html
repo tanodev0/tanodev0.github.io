@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RayTracing-With-C · demo</title>
+  <link rel="stylesheet" href="../demo.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F1522'/><path d='M6 26 L26 6' stroke='%236CB6FF' stroke-width='3'/><circle cx='26' cy='6' r='4' fill='%23F2B544'/></svg>" />
+  <style>
+    /* main.c escribe colores Uint32 pensados para una superficie ARGB; la superficie
+       de Emscripten guarda los bytes en orden RGBA, así que rojo y azul salen
+       cambiados. Se corrigen al mostrar el canvas, sin tocar el código C. */
+    .demo-stage canvas { filter: url(#swap-rb); cursor: crosshair; touch-action: none; }
+    .demo-stage canvas:focus-visible { outline-offset: -2px; }
+    .demo-bar p { margin: 0; color: var(--muted); font-size: 13px; }
+    #rays { font: 500 12px var(--mono); color: var(--hit); }
+  </style>
+  <script src="../esc.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="swap-rb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 1 0 0  0 1 0 0 0  1 0 0 0 0  0 0 0 1 0" /></filter></svg>
+  <header class="demo-bar">
+    <h1>RayTracing-With-C</h1>
+    <p>Arrastra con el ratón para mover la fuente de luz. ↑ ↓ cambian el número de rayos de 10 en 10.</p>
+    <span id="rays" aria-live="polite">300 rayos</span>
+    <span class="note">C + SDL2 compilado a WebAssembly con Emscripten</span>
+  </header>
+  <main class="demo-stage">
+    <canvas id="canvas" width="1200" height="800" tabindex="0" aria-label="Simulación de raytracing: un círculo blanco emite rayos que proyectan la sombra de un círculo rojo"></canvas>
+    <div class="loading" id="loading"><strong>Cargando</strong><span>Descargando el módulo WebAssembly…</span><div class="bar"><i id="progress"></i></div></div>
+  </main>
+  <script type="module">
+    import createRaytracing from "./raytracing.js";
+
+    const canvas = document.getElementById("canvas");
+    const loading = document.getElementById("loading");
+    const raysLabel = document.getElementById("rays");
+
+    // El canvas mantiene 1200×800 internos y se escala para caber en el escenario.
+    function fit() {
+      const stage = canvas.parentElement;
+      const scale = Math.min(stage.clientWidth / 1200, stage.clientHeight / 800);
+      canvas.style.width = `${Math.floor(1200 * scale)}px`;
+      canvas.style.height = `${Math.floor(800 * scale)}px`;
+    }
+    new ResizeObserver(fit).observe(canvas.parentElement);
+    canvas.addEventListener("pointerdown", () => canvas.focus());
+
+    createRaytracing({
+      canvas,
+      // main.c imprime "Rayos renderizando: N" al pulsar ↑ ↓; lo mostramos en la barra.
+      print: (line) => {
+        const m = /Rayos renderizando: (\d+)/.exec(line);
+        if (m) raysLabel.textContent = `${m[1]} rayos`;
+        else console.log(line);
+      },
+      printErr: (line) => console.warn(line),
+      setStatus: (s) => {
+        const m = /\((\d+(?:\.\d+)?)\/(\d+)\)/.exec(s);
+        if (m) document.getElementById("progress").style.width = `${(100 * m[1]) / m[2]}%`;
+      },
+      onRuntimeInitialized() {
+        loading.remove();
+        fit();
+        canvas.focus();
+      },
+    });
+  </script>
+</body>
+</html>

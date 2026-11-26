@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TanoDev — seguridad ofensiva y software a bajo nivel</title>
+  <meta name="description" content="Portfolio de TanoDev: red team, bug bounty y software en C, Python y gráficos 3D. Ingeniería de Computadores en la Universidad de Alcalá." />
+  <meta property="og:title" content="TanoDev" />
+  <meta property="og:description" content="Red team, bug bounty y software a bajo nivel." />
+  <meta property="og:image" content="/img/musamy.png" />
+  <meta name="theme-color" content="#0F1522" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230F1522'/><path d='M6 26 L26 6' stroke='%236CB6FF' stroke-width='3'/><circle cx='26' cy='6' r='4' fill='%23F2B544'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#trabajo">Saltar al contenido</a>
+
+  <header class="bar">
+    <a class="bar__logo" href="#top" aria-label="TanoDev, inicio">tano<span>dev</span></a>
+    <nav aria-label="Secciones">
+      <a href="#trabajo">Trabajo</a>
+      <a href="#seguridad">Seguridad</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__copy">
+        <p class="eyebrow">Ingeniería de Computadores · Universidad de Alcalá · Madrid</p>
+        <h1 class="hero__title">
+          <span class="line"><span>Rompo</span></span>
+          <span class="line"><span>sistemas.</span></span>
+          <span class="line line--accent"><span>Construyo otros.</span></span>
+        </h1>
+        <p class="hero__lede">Red team, bug bounty y programas de divulgación de vulnerabilidades. En mis ratos libres escribo software cerca del hardware: raytracing en C, 3D sin shaders y un piano roll para macOS.</p>
+      </div>
+      <aside class="probe" aria-hidden="true">
+        <div class="probe__head"><span class="dot"></span>ray probe</div>
+        <dl>
+          <dt>estado</dt><dd data-probe="state">buscando</dd>
+          <dt>triángulo</dt><dd data-probe="tri">—</dd>
+          <dt>impacto</dt><dd data-probe="hit">—</dd>
+          <dt>distancia</dt><dd data-probe="dist">—</dd>
+        </dl>
+        <p class="probe__hint">Mueve el cursor sobre la malla</p>
+      </aside>
+    </section>
+
+    <section class="featured" id="trabajo" aria-labelledby="t-musamy">
+      <div class="featured__intro">
+        <p class="eyebrow">Proyecto destacado · Python · macOS</p>
+        <h2 id="t-musamy" class="featured__title">Musamy</h2>
+        <p class="featured__lede">Un piano roll vertical. Abres un <code>.mid</code> y las notas caen sobre un teclado de 88 teclas mientras suenan en tiempo real con FluidSynth.</p>
+      </div>
+      <div class="featured__stage">
+        <figure class="screen">
+          <img src="/img/musamy.png" width="1400" height="860" alt="Musamy con cuatro instrumentos como barras de colores que caen sobre un teclado de piano." loading="lazy" />
+        </figure>
+      </div>
+      <div class="featured__grid">
+        <ul class="features">
+            <li><strong>Silencia instrumentos.</strong> Quita el violonchelo y quédate con el resto, o cambia el instrumento de cada pista.</li>
+            <li><strong>Conecta tu piano MIDI.</strong> Lo que tocas sube en naranja desde el teclado, con pedal de sustain incluido.</li>
+            <li><strong>Graba encima.</strong> Cada toma aparece como una pista nueva que puedes editar.</li>
+            <li><strong>Edita y guarda.</strong> Mueve, alarga, añade y borra notas, deshaz, y exporta el resultado como <code>.mid</code> o PNG.</li>
+        </ul>
+        <div class="spec">
+          <dl>
+              <dt>Stack</dt><dd>Python 3.12 · pygame-ce · mido · python-rtmidi · FluidSynth</dd>
+              <dt>Empaquetado</dt><dd>PyInstaller → <code>Musamy.app</code> con el banco de sonidos dentro</dd>
+              <dt>Demo</dt><dd>Tu código Python real, ejecutado con Pyodide</dd>
+          </dl>
+          <div class="actions">
+            <button class="btn" type="button" data-demo="musamy" data-title="Musamy">Ejecutar Musamy en el navegador</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/Musamy">Código <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="t-sdl3-r3d">
+      <div class="featured__intro">
+        <p class="eyebrow">C · librería</p>
+        <h2 id="t-sdl3-r3d" class="featured__title">SDL3_r3d</h2>
+        <p class="featured__lede">Dibujo 3D para SDL3 sin escribir un shader. Describes la escena en 3D y la pintas con el <code>SDL_Renderer</code> que ya usas.</p>
+      </div>
+      <div class="featured__stage">
+        <figure class="screen">
+          <img src="/img/sdl3-r3d.jpg" width="980" height="400" alt="Ejemplo de sistema solar de SDL3_r3d: el sol, cuatro planetas con sus órbitas y etiquetas." loading="lazy" />
+        </figure>
+      </div>
+      <div class="featured__grid">
+        <ul class="features">
+            <li><strong>Matemática 3D en la CPU.</strong> Matrices de vista y perspectiva, recorte contra el plano cercano, iluminación y orden de profundidad.</li>
+            <li><strong>Cualquier backend.</strong> Dibuja con <code>SDL_RenderGeometry</code> y <code>SDL_RenderLine</code>, incluido el renderer por software.</li>
+            <li><strong>Picking.</strong> Sabe qué objeto hay bajo el ratón.</li>
+            <li><strong>Seis ejemplos.</strong> Sistema solar, mallas, funciones, cubos, mallas propias y ejes.</li>
+        </ul>
+        <div class="spec">
+          <dl>
+              <dt>Stack</dt><dd>C · SDL3 · CMake</dd>
+              <dt>Licencia</dt><dd>zlib, con CI en GitHub Actions</dd>
+              <dt>Demo</dt><dd>Los 6 ejemplos compilados a WebAssembly con Emscripten</dd>
+          </dl>
+          <div class="actions">
+            <button class="btn" type="button" data-demo="sdl3-r3d" data-title="SDL3_r3d">Probar los 6 ejemplos</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/SDL3_r3d">Código <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="t-raytracing">
+      <div class="featured__intro">
+        <p class="eyebrow">C · simulación</p>
+        <h2 id="t-raytracing" class="featured__title">RayTracing-With-C</h2>
+        <p class="featured__lede">Una fuente de luz lanza rayos en todas direcciones y un objeto los corta. La sombra sale sola de la geometría.</p>
+      </div>
+      <div class="featured__stage">
+        <figure class="screen">
+          <img src="/img/raytracing.jpg" width="900" height="599" alt="Raytracing en 2D: una fuente de luz blanca lanza rayos amarillos y un círculo rojo proyecta su sombra." loading="lazy" />
+        </figure>
+      </div>
+      <div class="featured__grid">
+        <ul class="features">
+            <li><strong>Mueve la luz.</strong> Arrástrala con el ratón y la sombra la sigue.</li>
+            <li><strong>Más o menos rayos.</strong> Las flechas cambian el número de rayos de 10 en 10.</li>
+            <li><strong>Píxel a píxel.</strong> Todo se pinta a mano sobre una superficie de SDL2.</li>
+        </ul>
+        <div class="spec">
+          <dl>
+              <dt>Stack</dt><dd>C · SDL2</dd>
+              <dt>Demo</dt><dd>El <code>main.c</code> original, sin cambios, compilado a WebAssembly</dd>
+          </dl>
+          <div class="actions">
+            <button class="btn" type="button" data-demo="raytracing" data-title="RayTracing-With-C">Probar demo</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/RayTracing-With-C">Código <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="t-javacompiler">
+      <div class="featured__intro">
+        <p class="eyebrow">Java · compiladores</p>
+        <h2 id="t-javacompiler" class="featured__title">JavaCompiler</h2>
+        <p class="featured__lede">Lexer, intérprete y generador de ensamblador para <code>.ahm</code>, un lenguaje pequeño hecho desde cero.</p>
+      </div>
+      <div class="featured__stage">
+        <figure class="screen">
+          <img src="/img/javacompiler.jpg" width="1200" height="706" alt="Demo de JavaCompiler: un programa .ahm a la izquierda; a la derecha, su resultado, los tokens del lexer y el ensamblador generado." loading="lazy" />
+        </figure>
+      </div>
+      <div class="featured__grid">
+        <ul class="features">
+            <li><strong>Lexer.</strong> Convierte el código fuente en tokens.</li>
+            <li><strong>Intérprete.</strong> Ejecuta variables, operaciones, <code>print</code> y <code>return</code>.</li>
+            <li><strong>Ensamblador.</strong> Traduce el programa a ensamblador x86.</li>
+        </ul>
+        <div class="spec">
+          <dl>
+              <dt>Stack</dt><dd>Java, sin dependencias</dd>
+              <dt>Demo</dt><dd>Tu bytecode real, ejecutado con CheerpJ</dd>
+          </dl>
+          <div class="actions">
+            <button class="btn" type="button" data-demo="javacompiler" data-title="JavaCompiler">Escribir y ejecutar .ahm</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/JavaCompiler">Código <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="t-sprout">
+      <div class="featured__intro">
+        <p class="eyebrow">Bash · PowerShell · CLI</p>
+        <h2 id="t-sprout" class="featured__title">sprout</h2>
+        <p class="featured__lede">Crea un proyecto listo para ejecutar con un comando, en cualquiera de 47 lenguajes, y lo abre en tu editor.</p>
+      </div>
+      <div class="featured__stage">
+        <figure class="screen">
+          <img src="/img/sprout.jpg" width="1200" height="717" alt="Terminal de sprout creando proyectos en Python, Rust y JavaScript, con el árbol de ficheros generado a la derecha." loading="lazy" />
+        </figure>
+      </div>
+      <div class="featured__grid">
+        <ul class="features">
+            <li><strong>47 lenguajes.</strong> Una plantilla mínima por lenguaje, lista para arrancar.</li>
+            <li><strong>Git incluido.</strong> Repositorio y <code>.gitignore</code> del lenguaje desde el primer momento.</li>
+            <li><strong>Multiplataforma.</strong> Versión en Bash y en PowerShell.</li>
+        </ul>
+        <div class="spec">
+          <dl>
+              <dt>Stack</dt><dd>Bash · PowerShell · v2.1.0</dd>
+              <dt>Demo</dt><dd>Simulación con las plantillas reales extraídas del script</dd>
+          </dl>
+          <div class="actions">
+            <button class="btn" type="button" data-demo="sprout" data-title="sprout">Probar en la terminal</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/sprout">Código <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="forks">También sigo de cerca proyectos abiertos de la NASA: <a href="https://github.com/tanodev0/condor">condor</a>, <a href="https://github.com/tanodev0/doi-trace">doi-trace</a> y <a href="https://github.com/tanodev0/kms">kms</a>.</p>
+
+    <section class="sec" id="seguridad" aria-labelledby="sec-title">
+      <h2 id="sec-title" class="section-title">Seguridad</h2>
+      <div class="sec__body">
+        <p class="sec__big">Busco el fallo antes que quien no debería encontrarlo.</p>
+        <ul class="sec__list">
+          <li><span>Red team</span>Ejercicios ofensivos autorizados contra infraestructura y aplicaciones.</li>
+          <li><span>Bug bounty</span>Vulnerabilidades reportadas en programas públicos de recompensas.</li>
+          <li><span>VDP</span>Divulgación responsable con equipos que no ofrecen recompensa.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contacto">
+    <p class="eyebrow">Contacto</p>
+    <a class="contact__link" href="https://github.com/tanodev0">github.com/tanodev0</a>
+    <p class="contact__meta">Madrid, España · Hecho con Three.js y GSAP, servido desde GitHub Pages</p>
+  </footer>
+
+  <dialog class="demo" aria-labelledby="demo-title">
+    <div class="demo__bar">
+      <h2 id="demo-title" class="demo__title">Demo</h2>
+      <a class="demo__open" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
+      <button class="demo__close" type="button" aria-label="Cerrar demo">Cerrar ✕</button>
+    </div>
+    <iframe class="demo__frame" title="Demo interactiva" allow="autoplay; fullscreen; midi"></iframe>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

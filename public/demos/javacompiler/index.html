@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JavaCompiler — demo</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../demo.css" />
+  <style>
+    .jc { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .jc > section { min-height: 0; display: flex; flex-direction: column; }
+    .jc > section + section { border-left: 1px solid var(--line); }
+    .label { font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 10px 16px 6px; display: flex; justify-content: space-between; gap: 8px; }
+    textarea {
+      flex: 1; min-height: 0; resize: none; border: 0; outline: none; padding: 6px 16px 16px;
+      background: transparent; color: var(--bone); font: 400 14px/1.6 var(--mono); tab-size: 4;
+    }
+    textarea:focus-visible { box-shadow: inset 0 0 0 1px var(--ray); }
+    .out { flex: 1; min-height: 0; overflow: auto; padding: 0 16px 16px; }
+    .out h2 { font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 16px 0 6px; }
+    .out pre { margin: 0; font: 400 13px/1.5 var(--mono); white-space: pre-wrap; }
+    .result { color: var(--hit); font-size: 15px !important; }
+    .result .err { color: #E06666; }
+    .asm { color: var(--ray); }
+    .tokens { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tok { font: 400 12px var(--mono); border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px; }
+    .tok b { color: var(--muted); font-weight: 400; margin-right: 6px; }
+    .empty { color: var(--muted); font: 400 13px var(--mono); padding-top: 16px; }
+    #console { display: none; }
+    @media (max-width: 720px) {
+      .jc { grid-template-columns: 1fr; grid-template-rows: minmax(180px, 1fr) minmax(0, 1.3fr); }
+      .jc > section + section { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+  <script src="../esc.js"></script>
+</head>
+<body>
+  <header class="demo-bar">
+    <h1>JavaCompiler</h1>
+    <label>Ejemplo
+      <select id="example" aria-label="Programa de ejemplo"></select>
+    </label>
+    <button class="primary" id="run" disabled>Ejecutar</button>
+    <span class="note">Java real en el navegador con CheerpJ</span>
+  </header>
+
+  <main class="jc demo-stage" style="display:grid;place-items:stretch">
+    <section>
+      <div class="label"><span>main.ahm</span><span>lenguaje AHM</span></div>
+      <textarea id="src" spellcheck="false" aria-label="Código fuente .ahm"></textarea>
+    </section>
+    <section aria-live="polite">
+      <div class="label"><span>Salida de <code>java main.Compiler main.ahm</code></span><span id="time"></span></div>
+      <div class="out" id="out"><p class="empty">Pulsa «Ejecutar» para pasar el programa por el lexer, el intérprete y el generador de ensamblador.</p></div>
+    </section>
+    <div class="loading" id="loading">
+      <strong>Arrancando la JVM</strong>
+      <span id="loading-text">Descargando CheerpJ…</span>
+      <div class="bar"><i id="loading-bar"></i></div>
+    </div>
+  </main>
+
+  <pre id="console"></pre>
+
+  <script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+  <script type="module">
+    const EXAMPLES = {
+      "Aritmética": `var base = 12;
+var altura = 5;
+var area = base * altura;
+print area;
+var mitad = area $ 2;
+print mitad;
+return mitad;`,
+      "Condicional (test del repo)": `var num1 = 10;
+var num2 = 15;
+if(num1 < num2){
+    return 40;
+}`,
+      "Operaciones encadenadas": `var a = 7;
+var b = 3;
+var suma = a + b;
+var resta = a - b;
+var producto = suma * resta;
+print suma;
+print resta;
+print producto;
+return producto;`,
+      "Diagnóstico de errores": `var x = 7;
+var x = 8;
+print y;
+return x;`,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const select = $("example"), src = $("src"), run = $("run"), out = $("out");
+
+    for (const name of Object.keys(EXAMPLES)) select.add(new Option(name, name));
+    src.value = EXAMPLES[select.value];
+    select.addEventListener("change", () => { src.value = EXAMPLES[select.value]; execute(); });
+
+    // Tab inserta 4 espacios en vez de sacar el foco.
+    src.addEventListener("keydown", (e) => {
+      if (e.key === "Tab" && !e.shiftKey) {
+        e.preventDefault();
+        src.setRangeText("    ", src.selectionStart, src.selectionEnd, "end");
+      }
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) execute();
+    });
+
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+
+    // Separa la salida estándar del compilador en sus tres bloques.
+    function render(text) {
+      const MARK = "------------  EJEMPLO CODIGO EN ENSAMBLADOR ------------";
+      const lines = text.replace(/\r/g, "").split("\n");
+      const result = [], tokens = [], asm = [];
+      let inAsm = false;
+      for (const line of lines) {
+        if (line.trim() === MARK) { inAsm = !inAsm; continue; }
+        if (inAsm) { asm.push(line); continue; }
+        const t = line.match(/^Token\{type=(\w+), lexeme='(.*)'\}$/);
+        if (t) tokens.push(t);
+        else if (line.trim()) result.push(line);
+      }
+      const res = result.map((l) => l.startsWith("Error") || l.startsWith("ERROR") ? `<span class="err">${esc(l)}</span>` : esc(l)).join("\n");
+      out.innerHTML = `
+        <h2>Resultado (print y return)</h2>
+        <pre class="result">${res || "(sin salida)"}</pre>
+        <h2>Tokens del lexer · ${tokens.length}</h2>
+        <div class="tokens">${tokens.map(([, type, lex]) => `<span class="tok"><b>${type}</b>${esc(lex)}</span>`).join("")}</div>
+        <h2>Ensamblador generado</h2>
+        <pre class="asm">${esc(asm.join("\n").trim()) || "(vacío)"}</pre>`;
+    }
+
+    let busy = false;
+    async function execute() {
+      if (busy || run.disabled) return;
+      busy = true; run.disabled = true; run.textContent = "Ejecutando…";
+      const consoleEl = $("console");
+      consoleEl.textContent = "";
+      const path = "/str/main.ahm";
+      cheerpOSAddStringFile(path, src.value);
+      const t0 = performance.now();
+      try {
+        // CheerpJ monta la raíz del servidor en /app/.
+        const jar = "/app" + new URL("ahm.jar", location.href).pathname;
+        const code = await cheerpjRunMain("main.Compiler", jar, path);
+        $("time").textContent = `exit ${code} · ${Math.round(performance.now() - t0)} ms`;
+        render(consoleEl.textContent);
+      } catch (err) {
+        out.innerHTML = `<pre class="result"><span class="err">${esc(String(err))}</span></pre>`;
+      } finally {
+        busy = false; run.disabled = false; run.textContent = "Ejecutar";
+      }
+    }
+    run.addEventListener("click", execute);
+
+    // Arranque de la JVM (la primera vez descarga el runtime, unos segundos).
+    const bar = $("loading-bar"), text = $("loading-text");
+    let fake = 0;
+    const tick = setInterval(() => { fake = Math.min(fake + 4, 90); bar.style.width = fake + "%"; }, 200);
+    try {
+      await cheerpjInit({ version: 8, status: "none" });
+      text.textContent = "Compilando el primer programa…";
+      run.disabled = false;
+      await execute();
+      $("loading").remove();
+    } catch (err) {
+      text.textContent = "No se pudo arrancar CheerpJ: " + err;
+    } finally {
+      clearInterval(tick);
+      bar.style.width = "100%";
+    }
+  </script>
+</body>
+</html>
