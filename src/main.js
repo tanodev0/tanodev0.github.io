@@ -43,14 +43,37 @@ if (!reduced) {
   lenis = new Lenis();
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
 
-  // Entrada: el titular sube línea a línea.
-  gsap.timeline({ defaults: { ease: "expo.out" } })
+  // Intro (una vez por sesión): la contribución a nasa/kms se escribe línea a
+  // línea y la pantalla se levanta. Clic o cualquier tecla la salta.
+  const intro = document.querySelector(".intro");
+  const introTl = gsap.timeline({ paused: true });
+  if (!sessionStorage.getItem("intro-seen")) {
+    sessionStorage.setItem("intro-seen", "1");
+    intro.hidden = false;
+    lenis.stop();
+    introTl
+      .from(".intro__orbit", { autoAlpha: 0, scale: 0.6, duration: 0.6, ease: "back.out(1.6)" })
+      .from(".intro__log li", { autoAlpha: 0, x: -12, duration: 0.35, stagger: 0.38, ease: "power2.out" }, 0.25)
+      .to(".intro__ok", { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: "left center" }, "+=0.05")
+      .to(intro, { yPercent: -100, duration: 0.8, ease: "expo.inOut" }, "+=0.55")
+      .add(() => { intro.hidden = true; lenis.start(); });
+    const skip = () => introTl.progress() < 0.8 && introTl.tweenFromTo(introTl.time(), introTl.duration(), { duration: 0.6 });
+    intro.addEventListener("click", skip);
+    addEventListener("keydown", skip, { once: true });
+    // Arranca tras los primeros fotogramas: la primera compilación de WebGL
+    // bloquea y, si no, la intro se saltaría ese tiempo.
+    requestAnimationFrame(() => requestAnimationFrame(() => introTl.play()));
+  }
+
+  // Entrada: el titular sube línea a línea (después de la intro, si la hay).
+  const heroTl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } })
     .from(".hero__title .line > span", { yPercent: 110, duration: 1.2, stagger: 0.12 }, 0.2)
     .from([".hero .eyebrow", ".hero__lede"], { autoAlpha: 0, y: 16, duration: 0.9, stagger: 0.1 }, 0.7)
     .from(".probe", { autoAlpha: 0, x: 24, duration: 0.9 }, 0.9)
     .from(".bar", { autoAlpha: 0, duration: 0.8 }, 0.9);
+  if (intro.hidden) heroTl.play();
+  else introTl.add(() => heroTl.play(), introTl.duration() - 0.6);
 
   // Cada captura se levanta como una pantalla al hacer scroll.
   document.querySelectorAll(".featured").forEach((section) => {

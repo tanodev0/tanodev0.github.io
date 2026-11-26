@@ -15,6 +15,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 </head>
 <body>
+  <div class="intro" aria-hidden="true" hidden>
+    <svg class="intro__orbit" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="14" class="intro__planet" />
+      <ellipse cx="100" cy="100" rx="78" ry="30" class="intro__ring" transform="rotate(-18 100 100)" />
+      <g transform="rotate(-18 100 100)"><circle r="4" class="intro__sat"><animateMotion dur="2.4s" repeatCount="indefinite" path="M178,100 a78,30 0 1,1 -156,0 a78,30 0 1,1 156,0" /></circle></g>
+    </svg>
+    <ol class="intro__log">
+      <li><span class="intro__prompt">$</span> git push origin fix/readme</li>
+      <li>→ github.com/<strong>nasa/kms</strong></li>
+      <li>PR #122 · Fix grammar typo and broken badge links in README</li>
+      <li class="intro__ok">Contribución enviada a la NASA · en revisión</li>
+    </ol>
+    <p class="intro__skip">clic o cualquier tecla para saltar</p>
+  </div>
+
   <a class="skip" href="#trabajo">Saltar al contenido</a>
 
   <header class="bar">
@@ -204,7 +219,7 @@
       </div>
     </section>
 
-    <p class="forks">También sigo de cerca proyectos abiertos de la NASA: <a href="https://github.com/tanodev0/condor">condor</a>, <a href="https://github.com/tanodev0/doi-trace">doi-trace</a> y <a href="https://github.com/tanodev0/kms">kms</a>.</p>
+    <p class="forks">Contribuciones a proyectos abiertos de la NASA, en revisión: <a href="https://github.com/nasa/kms/pull/122">kms #122</a>, <a href="https://github.com/nasa/condor/pull/52">condor #52</a> y <a href="https://github.com/nasa/doi-trace/pull/1">doi-trace #1</a>.</p>
 
     <section class="sec" id="seguridad" aria-labelledby="sec-title">
       <h2 id="sec-title" class="section-title">Seguridad</h2>

@@ -45,6 +45,23 @@ code { font: 0.88em var(--mono); color: var(--ray); }
   margin: 0 0 18px;
 }
 
+/* ---------- intro ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-content: center; justify-items: center; gap: 28px;
+  background: var(--ink); cursor: pointer;
+}
+.intro[hidden] { display: none; }
+.intro__orbit { width: 180px; height: 180px; overflow: visible; }
+.intro__planet { fill: none; stroke: var(--ray); stroke-width: 1.5; }
+.intro__ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.intro__sat { fill: var(--hit); filter: drop-shadow(0 0 6px var(--hit)); }
+.intro__log { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: 400 14px/1.5 var(--mono); color: var(--muted); max-width: 92vw; }
+.intro__log strong { color: var(--bone); font-weight: 500; }
+.intro__prompt { color: var(--ray); }
+.intro__ok { color: var(--hit); }
+.intro__skip { position: absolute; bottom: 24px; margin: 0; font: 400 11px var(--mono); color: var(--line); text-transform: uppercase; letter-spacing: 0.08em; }
+
 /* ---------- barra ---------- */
 .bar {
   position: fixed; inset: 0 0 auto; z-index: 10;
