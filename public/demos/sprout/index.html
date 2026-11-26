@@ -31,18 +31,19 @@
     }
   </style>
   <script src="../esc.js"></script>
+  <script src="../demo-i18n.js" defer></script>
 </head>
 <body>
   <header class="demo-bar">
     <h1>sprout</h1>
-    <span class="note">Simulación con las plantillas reales extraídas del script</span>
+    <span class="note" data-en="Simulation using the real templates extracted from the script">Simulación con las plantillas reales extraídas del script</span>
   </header>
 
   <main class="sp demo-stage" style="display:grid;place-items:stretch">
     <section aria-label="Terminal">
       <div class="term" id="term" role="log" aria-live="polite"></div>
-      <div class="chips" aria-label="Comandos de ejemplo">
-        <button data-cmd="sprout mi-api py">sprout mi-api py</button>
+      <div class="chips" aria-label="Comandos de ejemplo" data-en-aria-label="Example commands">
+        <button data-cmd="sprout mi-api py" data-en-cmd="sprout my-api py" data-en="sprout my-api py">sprout mi-api py</button>
         <button data-cmd="sprout motor rs">sprout motor rs</button>
         <button data-cmd="sprout landing html">sprout landing html</button>
         <button data-cmd="sprout --langs">--langs</button>
@@ -50,15 +51,15 @@
       </div>
       <form class="term-input" id="form">
         <span aria-hidden="true">~ $</span>
-        <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Comando" placeholder="sprout <nombre> <lenguaje>" />
+        <input id="cmd" autocomplete="off" spellcheck="false" aria-label="Comando" placeholder="sprout <nombre> <lenguaje>" data-en-aria-label="Command" data-en-placeholder="sprout <name> <language>" />
       </form>
     </section>
-    <section aria-label="Proyecto generado">
-      <div class="label" id="tree-label">Proyecto generado</div>
-      <ul class="tree" id="tree"><li class="empty">Ejecuta un comando para ver los ficheros que crea sprout.</li></ul>
-      <pre class="viewer" id="viewer" tabindex="0" aria-label="Contenido del fichero"></pre>
+    <section aria-label="Proyecto generado" data-en-aria-label="Generated project">
+      <div class="label" id="tree-label" data-en="Generated project">Proyecto generado</div>
+      <ul class="tree" id="tree"><li class="empty" data-en="Run a command to see the files sprout creates.">Ejecuta un comando para ver los ficheros que crea sprout.</li></ul>
+      <pre class="viewer" id="viewer" tabindex="0" aria-label="Contenido del fichero" data-en-aria-label="File contents"></pre>
     </section>
-    <div class="loading" id="loading"><strong>sprout</strong><span>Cargando plantillas…</span></div>
+    <div class="loading" id="loading"><strong>sprout</strong><span data-en="Loading templates…">Cargando plantillas…</span></div>
   </main>
 
   <script type="module">
@@ -127,7 +128,7 @@
         files.push({ path: ".gitignore", content: data.gitignore.base + (data.gitignore.families[family] ?? "") });
         print("Initialized git repository with .gitignore", "ok");
       }
-      print(`# Aquí sprout abriría el proyecto en tu editor: code ${dest}`, "muted");
+      print(`# ${tr("Aquí sprout abriría el proyecto en tu editor", "Here sprout would open the project in your editor")}: code ${dest}`, "muted");
       if (files.length) showTree(name, files, !existed);
     }
 
@@ -165,7 +166,7 @@
       if (!words.length) return;
       if (words[0] === "clear") { term.innerHTML = ""; return; }
       if (words[0] !== "sprout") {
-        print(`Esta terminal solo entiende sprout. Prueba: sprout mi-proyecto py`, "err");
+        print(tr("Esta terminal solo entiende sprout. Prueba: sprout mi-proyecto py", "This terminal only understands sprout. Try: sprout my-project py"), "err");
         return;
       }
       sprout(words.slice(1));
@@ -184,9 +185,9 @@
     });
     document.querySelectorAll("[data-cmd]").forEach((b) => b.addEventListener("click", () => { run(b.dataset.cmd); input.focus(); }));
 
-    print(`sprout ${data.version} · ${data.langs.length} lenguajes`, "muted");
-    print("Escribe un comando o pulsa uno de los ejemplos.", "muted");
-    run("sprout mi-api py");
+    print(`sprout ${data.version} · ${data.langs.length} ${tr("lenguajes", "languages")}`, "muted");
+    print(tr("Escribe un comando o pulsa uno de los ejemplos.", "Type a command or press one of the examples."), "muted");
+    run(tr("sprout mi-api py", "sprout my-api py"));
     input.focus();
   </script>
 </body>

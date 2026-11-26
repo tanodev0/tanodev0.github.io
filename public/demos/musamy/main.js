@@ -50,17 +50,17 @@ async function loadSong(name, bytes) {
 
 async function boot() {
   try {
-    progress("Descargando Python (Pyodide)…", 10);
+    progress(tr("Descargando Python (Pyodide)…", "Downloading Python (Pyodide)…"), 10);
     py = await loadPyodide();
     py.canvas.setCanvas2D(canvas);
 
-    progress("Cargando pygame-ce y micropip…", 40);
+    progress(tr("Cargando pygame-ce y micropip…", "Loading pygame-ce and micropip…"), 40);
     await py.loadPackage(["pygame-ce", "micropip"]);
 
-    progress("Instalando mido…", 65);
+    progress(tr("Instalando mido…", "Installing mido…"), 65);
     await py.pyimport("micropip").install("mido");
 
-    progress("Copiando el código de Musamy…", 80);
+    progress(tr("Copiando el código de Musamy…", "Copying Musamy's code…"), 80);
     py.FS.mkdirTree(`${HOME}/musamy`);
     py.FS.mkdirTree(`${HOME}/midi`);
     py.FS.mkdirTree("/tmp/musamy");
@@ -68,7 +68,7 @@ async function boot() {
       py.FS.writeFile(`${HOME}/musamy/${m}.py`, await fetchBytes(`./py/${m}.py`))));
     py.FS.writeFile(`${HOME}/musamy/web_main.py`, await fetchBytes("./web_main.py"));
 
-    progress("Arrancando la app…", 92);
+    progress(tr("Arrancando la app…", "Starting the app…"), 92);
     py.runPython(`import sys; sys.path.insert(0, "${HOME}/musamy")`);
     const web = py.pyimport("web_main");
     step = web.step;
@@ -80,7 +80,7 @@ async function boot() {
     step();   // primer fotograma, visible detrás del botón
   } catch (e) {
     console.error(e);
-    progress("No se pudo cargar la demo: " + (e.message || e).toString().split("\n").slice(-2).join(" "), 100);
+    progress(tr("No se pudo cargar la demo: ", "Couldn't load the demo: ") + (e.message || e).toString().split("\n").slice(-2).join(" "), 100);
   }
 }
 

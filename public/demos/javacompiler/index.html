@@ -33,29 +33,30 @@
     }
   </style>
   <script src="../esc.js"></script>
+  <script src="../demo-i18n.js" defer></script>
 </head>
 <body>
   <header class="demo-bar">
     <h1>JavaCompiler</h1>
-    <label>Ejemplo
-      <select id="example" aria-label="Programa de ejemplo"></select>
+    <label><span data-en="Example">Ejemplo</span>
+      <select id="example" aria-label="Programa de ejemplo" data-en-aria-label="Example program"></select>
     </label>
-    <button class="primary" id="run" disabled>Ejecutar</button>
-    <span class="note">Java real en el navegador con CheerpJ</span>
+    <button class="primary" id="run" disabled data-en="Run">Ejecutar</button>
+    <span class="note" data-en="Real Java in the browser with CheerpJ">Java real en el navegador con CheerpJ</span>
   </header>
 
   <main class="jc demo-stage" style="display:grid;place-items:stretch">
     <section>
-      <div class="label"><span>main.ahm</span><span>lenguaje AHM</span></div>
-      <textarea id="src" spellcheck="false" aria-label="Código fuente .ahm"></textarea>
+      <div class="label"><span>main.ahm</span><span data-en="AHM language">lenguaje AHM</span></div>
+      <textarea id="src" spellcheck="false" aria-label="Código fuente .ahm" data-en-aria-label=".ahm source code"></textarea>
     </section>
     <section aria-live="polite">
-      <div class="label"><span>Salida de <code>java main.Compiler main.ahm</code></span><span id="time"></span></div>
-      <div class="out" id="out"><p class="empty">Pulsa «Ejecutar» para pasar el programa por el lexer, el intérprete y el generador de ensamblador.</p></div>
+      <div class="label"><span data-en="Output of <code>java main.Compiler main.ahm</code>">Salida de <code>java main.Compiler main.ahm</code></span><span id="time"></span></div>
+      <div class="out" id="out"><p class="empty" data-en="Press “Run” to pass the program through the lexer, the interpreter and the assembly generator.">Pulsa «Ejecutar» para pasar el programa por el lexer, el intérprete y el generador de ensamblador.</p></div>
     </section>
     <div class="loading" id="loading">
-      <strong>Arrancando la JVM</strong>
-      <span id="loading-text">Descargando CheerpJ…</span>
+      <strong data-en="Starting the JVM">Arrancando la JVM</strong>
+      <span id="loading-text" data-en="Downloading CheerpJ…">Descargando CheerpJ…</span>
       <div class="bar"><i id="loading-bar"></i></div>
     </div>
   </main>
@@ -95,7 +96,9 @@ return x;`,
     const $ = (id) => document.getElementById(id);
     const select = $("example"), src = $("src"), run = $("run"), out = $("out");
 
-    for (const name of Object.keys(EXAMPLES)) select.add(new Option(name, name));
+    // Nombres visibles de los ejemplos (el código .ahm es el mismo en los dos idiomas).
+    const NAMES_EN = { "Aritmética": "Arithmetic", "Condicional (test del repo)": "Conditional (repo test)", "Operaciones encadenadas": "Chained operations", "Diagnóstico de errores": "Error diagnostics" };
+    for (const name of Object.keys(EXAMPLES)) select.add(new Option(tr(name, NAMES_EN[name]), name));
     src.value = EXAMPLES[select.value];
     select.addEventListener("change", () => { src.value = EXAMPLES[select.value]; execute(); });
 
@@ -125,18 +128,18 @@ return x;`,
       }
       const res = result.map((l) => l.startsWith("Error") || l.startsWith("ERROR") ? `<span class="err">${esc(l)}</span>` : esc(l)).join("\n");
       out.innerHTML = `
-        <h2>Resultado (print y return)</h2>
-        <pre class="result">${res || "(sin salida)"}</pre>
-        <h2>Tokens del lexer · ${tokens.length}</h2>
+        <h2>${tr("Resultado (print y return)", "Result (print and return)")}</h2>
+        <pre class="result">${res || tr("(sin salida)", "(no output)")}</pre>
+        <h2>${tr("Tokens del lexer", "Lexer tokens")} · ${tokens.length}</h2>
         <div class="tokens">${tokens.map(([, type, lex]) => `<span class="tok"><b>${type}</b>${esc(lex)}</span>`).join("")}</div>
-        <h2>Ensamblador generado</h2>
-        <pre class="asm">${esc(asm.join("\n").trim()) || "(vacío)"}</pre>`;
+        <h2>${tr("Ensamblador generado", "Generated assembly")}</h2>
+        <pre class="asm">${esc(asm.join("\n").trim()) || tr("(vacío)", "(empty)")}</pre>`;
     }
 
     let busy = false;
     async function execute() {
       if (busy || run.disabled) return;
-      busy = true; run.disabled = true; run.textContent = "Ejecutando…";
+      busy = true; run.disabled = true; run.textContent = tr("Ejecutando…", "Running…");
       const consoleEl = $("console");
       consoleEl.textContent = "";
       const path = "/str/main.ahm";
@@ -151,7 +154,7 @@ return x;`,
       } catch (err) {
         out.innerHTML = `<pre class="result"><span class="err">${esc(String(err))}</span></pre>`;
       } finally {
-        busy = false; run.disabled = false; run.textContent = "Ejecutar";
+        busy = false; run.disabled = false; run.textContent = tr("Ejecutar", "Run");
       }
     }
     run.addEventListener("click", execute);
@@ -162,12 +165,12 @@ return x;`,
     const tick = setInterval(() => { fake = Math.min(fake + 4, 90); bar.style.width = fake + "%"; }, 200);
     try {
       await cheerpjInit({ version: 8, status: "none" });
-      text.textContent = "Compilando el primer programa…";
+      text.textContent = tr("Compilando el primer programa…", "Compiling the first program…");
       run.disabled = false;
       await execute();
       $("loading").remove();
     } catch (err) {
-      text.textContent = "No se pudo arrancar CheerpJ: " + err;
+      text.textContent = tr("No se pudo arrancar CheerpJ: ", "Couldn't start CheerpJ: ") + err;
     } finally {
       clearInterval(tick);
       bar.style.width = "100%";

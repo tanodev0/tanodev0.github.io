@@ -42,7 +42,7 @@ const frame = dialog.querySelector(".demo__frame");
 let opener = null;
 document.querySelectorAll("[data-demo]").forEach((btn) =>
   btn.addEventListener("click", () => {
-    const url = `${import.meta.env.BASE_URL}demos/${btn.dataset.demo}/index.html`;
+    const url = `${import.meta.env.BASE_URL}demos/${btn.dataset.demo}/index.html?lang=${lang}`;
     opener = btn;
     dialog.querySelector(".demo__title").textContent = btn.dataset.title;
     dialog.querySelector(".demo__open").href = url;

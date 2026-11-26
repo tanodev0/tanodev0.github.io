@@ -16,18 +16,19 @@
     #rays { font: 500 12px var(--mono); color: var(--hit); }
   </style>
   <script src="../esc.js"></script>
+  <script src="../demo-i18n.js" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="swap-rb" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 1 0 0  0 1 0 0 0  1 0 0 0 0  0 0 0 1 0" /></filter></svg>
   <header class="demo-bar">
     <h1>RayTracing-With-C</h1>
-    <p>Arrastra con el ratón para mover la fuente de luz. ↑ ↓ cambian el número de rayos de 10 en 10.</p>
-    <span id="rays" aria-live="polite">300 rayos</span>
-    <span class="note">C + SDL2 compilado a WebAssembly con Emscripten</span>
+    <p data-en="Drag with the mouse to move the light source. ↑ ↓ change the ray count in steps of 10.">Arrastra con el ratón para mover la fuente de luz. ↑ ↓ cambian el número de rayos de 10 en 10.</p>
+    <span id="rays" aria-live="polite" data-en="300 rays">300 rayos</span>
+    <span class="note" data-en="C + SDL2 compiled to WebAssembly with Emscripten">C + SDL2 compilado a WebAssembly con Emscripten</span>
   </header>
   <main class="demo-stage">
-    <canvas id="canvas" width="1200" height="800" tabindex="0" aria-label="Simulación de raytracing: un círculo blanco emite rayos que proyectan la sombra de un círculo rojo"></canvas>
-    <div class="loading" id="loading"><strong>Cargando</strong><span>Descargando el módulo WebAssembly…</span><div class="bar"><i id="progress"></i></div></div>
+    <canvas id="canvas" width="1200" height="800" tabindex="0" aria-label="Simulación de raytracing: un círculo blanco emite rayos que proyectan la sombra de un círculo rojo" data-en-aria-label="Raytracing simulation: a white circle emits rays that cast the shadow of a red circle"></canvas>
+    <div class="loading" id="loading"><strong data-en="Loading">Cargando</strong><span data-en="Downloading the WebAssembly module…">Descargando el módulo WebAssembly…</span><div class="bar"><i id="progress"></i></div></div>
   </main>
   <script type="module">
     import createRaytracing from "./raytracing.js";
@@ -51,7 +52,7 @@
       // main.c imprime "Rayos renderizando: N" al pulsar ↑ ↓; lo mostramos en la barra.
       print: (line) => {
         const m = /Rayos renderizando: (\d+)/.exec(line);
-        if (m) raysLabel.textContent = `${m[1]} rayos`;
+        if (m) raysLabel.textContent = `${m[1]} ${tr("rayos", "rays")}`;
         else console.log(line);
       },
       printErr: (line) => console.warn(line),
