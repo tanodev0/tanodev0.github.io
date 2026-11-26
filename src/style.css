@@ -298,13 +298,20 @@ code { font: 0.86em var(--mono); color: var(--ray); letter-spacing: 0; }
 
 /* ---------- contacto ---------- */
 .contact { padding-bottom: 64px; text-align: center; }
+.contact { container-type: inline-size; }
+/* Igual que los títulos de proyecto: el tamaño sale del ancho medido del texto
+   (9,70 em en una línea; 5,43 em el trozo más largo) para que quepa siempre.
+   Solo se parte por la barra, nunca a mitad de palabra. */
 .contact__link {
   display: inline-block;
-  font: 700 clamp(40px, 8vw, 120px)/1.05 var(--display);
+  font: 700 min(120px, 100cqi / 10.1)/1.05 var(--display);
   letter-spacing: -0.05em;
   text-decoration: none;
-  word-break: break-word;
   transition: color 0.4s var(--ease);
+}
+.contact__link .nb { white-space: nowrap; }
+@container (max-width: 640px) {
+  .contact__link { font-size: min(120px, 100cqi / 5.65); }
 }
 .contact__link:hover { color: var(--ray); }
 .contact__meta { font: 400 12px var(--body); color: var(--muted); margin: 48px 0 0; }
