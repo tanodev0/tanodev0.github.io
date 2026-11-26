@@ -3,10 +3,35 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { createProbe } from "./probe.js";
+import { initI18n, setLang, preferredLang, onLangChange, lang } from "./i18n.js";
+import { playFlight } from "./flight.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Idioma: se aplica el guardado (o el del navegador) sin animación; al pulsar
+// el interruptor, el cambio va con el vuelo Madrid ⇄ Londres.
+const langSwitch = document.querySelector(".lang");
+onLangChange((l) => {
+  langSwitch.dataset.active = l;
+  langSwitch.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+});
+initI18n();
+if (preferredLang() !== "es") setLang(preferredLang());
+let flying = false;
+langSwitch.addEventListener("click", async (e) => {
+  const next = e.target.closest("button")?.dataset.lang;
+  if (!next || next === lang || flying) return;
+  if (reduced) return setLang(next);
+  flying = true;
+  langSwitch.dataset.active = next;   // la píldora se mueve ya, antes del vuelo
+  lenis?.stop();
+  await playFlight({ to: next, onSwap: () => setLang(next) });
+  lenis?.start();
+  flying = false;
+  langSwitch.querySelector(`[data-lang="${next}"]`).focus();
+});
 
 createProbe(document.querySelector(".hero__canvas"), document.querySelector(".probe"), { reduced });
 

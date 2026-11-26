@@ -25,43 +25,48 @@
       <li><span class="intro__prompt">$</span> git push origin fix/readme</li>
       <li>→ github.com/<strong>nasa/kms</strong></li>
       <li>PR #122 · Fix grammar typo and broken badge links in README</li>
-      <li class="intro__ok">Contribución enviada a la NASA · en revisión</li>
+      <li class="intro__ok" data-i18n="intro.ok">Contribución enviada a la NASA · en revisión</li>
     </ol>
-    <p class="intro__skip">clic o cualquier tecla para saltar</p>
+    <p class="intro__skip" data-i18n="intro.skip">clic o cualquier tecla para saltar</p>
   </div>
 
-  <a class="skip" href="#trabajo">Saltar al contenido</a>
+  <a class="skip" href="#trabajo" data-i18n="skip">Saltar al contenido</a>
 
   <header class="bar">
-    <a class="bar__logo" href="#top" aria-label="TanoDev, inicio">tano<span>dev</span></a>
-    <nav aria-label="Secciones">
-      <a href="#trabajo">Trabajo</a>
-      <a href="#seguridad">Seguridad</a>
-      <a href="#contacto">Contacto</a>
+    <a class="bar__logo" href="#top" aria-label="TanoDev, inicio" data-i18n-attr="aria-label:bar.home">tano<span>dev</span></a>
+    <nav aria-label="Secciones" data-i18n-attr="aria-label:bar.sections">
+      <a href="#trabajo" data-i18n="nav.work">Trabajo</a>
+      <a href="#seguridad" data-i18n="nav.security">Seguridad</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:bar.lang">
+      <span class="lang__thumb" aria-hidden="true"></span>
+      <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="top">
       <canvas class="hero__canvas" aria-hidden="true"></canvas>
       <div class="hero__copy">
-        <p class="eyebrow">Ingeniería de Computadores · Universidad de Alcalá · Madrid</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Ingeniería de Computadores · Universidad de Alcalá · Madrid</p>
         <h1 class="hero__title">
-          <span class="line"><span>Rompo</span></span>
-          <span class="line"><span>sistemas.</span></span>
-          <span class="line line--accent"><span>Construyo otros.</span></span>
+          <span class="line"><span data-i18n="hero.l1">Rompo</span></span>
+          <span class="line"><span data-i18n="hero.l2">sistemas.</span></span>
+          <span class="line line--accent"><span data-i18n="hero.l3">Construyo otros.</span></span>
         </h1>
-        <p class="hero__lede">Trabajo en la <a href="https://cate-atalanta.web.uah.es/">Cátedra UAH-Atalanta en Ciberseguridad y Ciberinteligencia</a>. Red team, bug bounty y programas de divulgación de vulnerabilidades. En mis ratos libres escribo software cerca del hardware: raytracing en C, 3D sin shaders y un piano roll para macOS.</p>
+        <p class="hero__lede" data-i18n="hero.lede">Trabajo en la <a href="https://cate-atalanta.web.uah.es/">Cátedra UAH-Atalanta en Ciberseguridad y Ciberinteligencia</a>. Red team, bug bounty y programas de divulgación de vulnerabilidades. En mis ratos libres escribo software cerca del hardware: raytracing en C, 3D sin shaders y un piano roll para macOS.</p>
       </div>
       <aside class="probe" aria-hidden="true">
         <div class="probe__head"><span class="dot"></span>ray probe</div>
         <dl>
-          <dt>estado</dt><dd data-probe="state">buscando</dd>
-          <dt>triángulo</dt><dd data-probe="tri">—</dd>
-          <dt>impacto</dt><dd data-probe="hit">—</dd>
-          <dt>distancia</dt><dd data-probe="dist">—</dd>
+          <dt data-i18n="probe.state">estado</dt><dd data-probe="state">buscando</dd>
+          <dt data-i18n="probe.tri">triángulo</dt><dd data-probe="tri">—</dd>
+          <dt data-i18n="probe.hit">impacto</dt><dd data-probe="hit">—</dd>
+          <dt data-i18n="probe.dist">distancia</dt><dd data-probe="dist">—</dd>
         </dl>
-        <p class="probe__hint">Mueve el cursor sobre la malla</p>
+        <p class="probe__hint" data-i18n="probe.hint">Mueve el cursor sobre la malla</p>
       </aside>
     </section>
 
@@ -77,10 +82,10 @@
             <path d="M16.4 36v22M26.8 36v22M37.2 36v22M47.6 36v22" stroke="#E8E4DA" stroke-width="1.5"/>
             <path d="M13.5 36h5.8v12h-5.8zM24 36h5.8v12H24zM44.8 36h5.8v12h-5.8z" fill="#E8E4DA"/>
           </svg>
-          <p class="eyebrow">Proyecto destacado · Python · macOS</p>
+          <p class="eyebrow" data-i18n="musamy.eyebrow">Proyecto destacado · Python · macOS</p>
         </div>
         <h2 id="t-musamy" class="featured__title" style="--r: 4.05; --r-min: 4.05">Musamy</h2>
-        <p class="featured__lede">Un piano roll vertical. Abres un <code>.mid</code> y las notas caen sobre un teclado de 88 teclas mientras suenan en tiempo real con FluidSynth.</p>
+        <p class="featured__lede" data-i18n="musamy.lede">Un piano roll vertical. Abres un <code>.mid</code> y las notas caen sobre un teclado de 88 teclas mientras suenan en tiempo real con FluidSynth.</p>
       </div>
       <div class="featured__stage">
         <figure class="screen">
@@ -88,25 +93,25 @@
             <span class="tl tl--close"></span><span class="tl tl--min"></span><span class="tl tl--max"></span>
             <span class="window__title">Musamy — Demo.mid</span>
           </div>
-          <img src="/img/musamy.png" width="1400" height="860" alt="Musamy con cuatro instrumentos como barras de colores que caen sobre un teclado de piano." loading="lazy" />
+          <img src="/img/musamy.png" width="1400" height="860" alt="Musamy con cuatro instrumentos como barras de colores que caen sobre un teclado de piano." loading="lazy"  data-i18n-attr="alt:musamy.alt"/>
         </figure>
       </div>
       <div class="featured__grid">
         <ul class="features">
-            <li><strong>Silencia instrumentos.</strong> Quita el violonchelo y quédate con el resto, o cambia el instrumento de cada pista.</li>
-            <li><strong>Conecta tu piano MIDI.</strong> Lo que tocas sube en naranja desde el teclado, con pedal de sustain incluido.</li>
-            <li><strong>Graba encima.</strong> Cada toma aparece como una pista nueva que puedes editar.</li>
-            <li><strong>Edita y guarda.</strong> Mueve, alarga, añade y borra notas, deshaz, y exporta el resultado como <code>.mid</code> o PNG.</li>
+            <li data-i18n="musamy.f1"><strong>Silencia instrumentos.</strong> Quita el violonchelo y quédate con el resto, o cambia el instrumento de cada pista.</li>
+            <li data-i18n="musamy.f2"><strong>Conecta tu piano MIDI.</strong> Lo que tocas sube en naranja desde el teclado, con pedal de sustain incluido.</li>
+            <li data-i18n="musamy.f3"><strong>Graba encima.</strong> Cada toma aparece como una pista nueva que puedes editar.</li>
+            <li data-i18n="musamy.f4"><strong>Edita y guarda.</strong> Mueve, alarga, añade y borra notas, deshaz, y exporta el resultado como <code>.mid</code> o PNG.</li>
         </ul>
         <div class="spec">
           <dl>
               <dt>Stack</dt><dd>Python 3.12 · pygame-ce · mido · python-rtmidi · FluidSynth</dd>
-              <dt>Empaquetado</dt><dd>PyInstaller → <code>Musamy.app</code> con el banco de sonidos dentro</dd>
-              <dt>Demo</dt><dd>Tu código Python real, ejecutado con Pyodide</dd>
+              <dt data-i18n="musamy.packaging">Empaquetado</dt><dd data-i18n="musamy.packaging.dd">PyInstaller → <code>Musamy.app</code> con el banco de sonidos dentro</dd>
+              <dt>Demo</dt><dd data-i18n="musamy.demo.dd">Tu código Python real, ejecutado con Pyodide</dd>
           </dl>
           <div class="actions">
-            <button class="btn" type="button" data-demo="musamy" data-title="Musamy">Ejecutar Musamy en el navegador</button>
-            <a class="btn btn--ghost" href="https://github.com/tanodev0/Musamy">Código <span aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-demo="musamy" data-title="Musamy" data-i18n="musamy.btn">Ejecutar Musamy en el navegador</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/Musamy" data-i18n="code">Código <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -122,10 +127,10 @@
             <path d="M12 24h28v28H12zM12 24 24 12h28L40 24M52 12v28L40 52" fill="none" stroke="#E8E4DA" stroke-width="2" stroke-linejoin="round"/>
             <circle cx="40" cy="24" r="3" fill="#F2B544"/>
           </svg>
-          <p class="eyebrow">C · librería</p>
+          <p class="eyebrow" data-i18n="sdl.eyebrow">C · librería</p>
         </div>
         <h2 id="t-sdl3-r3d" class="featured__title" style="--r: 4.56; --r-min: 4.56">SDL3_r3d</h2>
-        <p class="featured__lede">Dibujo 3D para SDL3 sin escribir un shader. Describes la escena en 3D y la pintas con el <code>SDL_Renderer</code> que ya usas.</p>
+        <p class="featured__lede" data-i18n="sdl.lede">Dibujo 3D para SDL3 sin escribir un shader. Describes la escena en 3D y la pintas con el <code>SDL_Renderer</code> que ya usas.</p>
       </div>
       <div class="featured__stage">
         <figure class="screen">
@@ -133,25 +138,25 @@
             <span class="tl tl--close"></span><span class="tl tl--min"></span><span class="tl tl--max"></span>
             <span class="window__title">SDL3_r3d — solarsystem</span>
           </div>
-          <img src="/img/sdl3-r3d.jpg" width="980" height="400" alt="Ejemplo de sistema solar de SDL3_r3d: el sol, cuatro planetas con sus órbitas y etiquetas." loading="lazy" />
+          <img src="/img/sdl3-r3d.jpg" width="980" height="400" alt="Ejemplo de sistema solar de SDL3_r3d: el sol, cuatro planetas con sus órbitas y etiquetas." loading="lazy"  data-i18n-attr="alt:sdl.alt"/>
         </figure>
       </div>
       <div class="featured__grid">
         <ul class="features">
-            <li><strong>Matemática 3D en la CPU.</strong> Matrices de vista y perspectiva, recorte contra el plano cercano, iluminación y orden de profundidad.</li>
-            <li><strong>Cualquier backend.</strong> Dibuja con <code>SDL_RenderGeometry</code> y <code>SDL_RenderLine</code>, incluido el renderer por software.</li>
-            <li><strong>Picking.</strong> Sabe qué objeto hay bajo el ratón.</li>
-            <li><strong>Seis ejemplos.</strong> Sistema solar, mallas, funciones, cubos, mallas propias y ejes.</li>
+            <li data-i18n="sdl.f1"><strong>Matemática 3D en la CPU.</strong> Matrices de vista y perspectiva, recorte contra el plano cercano, iluminación y orden de profundidad.</li>
+            <li data-i18n="sdl.f2"><strong>Cualquier backend.</strong> Dibuja con <code>SDL_RenderGeometry</code> y <code>SDL_RenderLine</code>, incluido el renderer por software.</li>
+            <li data-i18n="sdl.f3"><strong>Picking.</strong> Sabe qué objeto hay bajo el ratón.</li>
+            <li data-i18n="sdl.f4"><strong>Seis ejemplos.</strong> Sistema solar, mallas, funciones, cubos, mallas propias y ejes.</li>
         </ul>
         <div class="spec">
           <dl>
               <dt>Stack</dt><dd>C · SDL3 · CMake</dd>
-              <dt>Licencia</dt><dd>zlib, con CI en GitHub Actions</dd>
-              <dt>Demo</dt><dd>Los 6 ejemplos compilados a WebAssembly con Emscripten</dd>
+              <dt data-i18n="sdl.license">Licencia</dt><dd data-i18n="sdl.license.dd">zlib, con CI en GitHub Actions</dd>
+              <dt>Demo</dt><dd data-i18n="sdl.demo.dd">Los 6 ejemplos compilados a WebAssembly con Emscripten</dd>
           </dl>
           <div class="actions">
-            <button class="btn" type="button" data-demo="sdl3-r3d" data-title="SDL3_r3d">Probar los 6 ejemplos</button>
-            <a class="btn btn--ghost" href="https://github.com/tanodev0/SDL3_r3d">Código <span aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-demo="sdl3-r3d" data-title="SDL3_r3d" data-i18n="sdl.btn">Probar los 6 ejemplos</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/SDL3_r3d" data-i18n="code">Código <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -168,10 +173,10 @@
             <circle cx="42" cy="32" r="8" fill="#E06666"/>
             <circle cx="18" cy="32" r="6" fill="#E8E4DA"/>
           </svg>
-          <p class="eyebrow">C · simulación</p>
+          <p class="eyebrow" data-i18n="ray.eyebrow">C · simulación</p>
         </div>
         <h2 id="t-raytracing" class="featured__title" style="--r: 8.93; --r-min: 5.62"><span class="nb">RayTracing-</span><span class="nb">With-C</span></h2>
-        <p class="featured__lede">Una fuente de luz lanza rayos en todas direcciones y un objeto los corta. La sombra sale sola de la geometría.</p>
+        <p class="featured__lede" data-i18n="ray.lede">Una fuente de luz lanza rayos en todas direcciones y un objeto los corta. La sombra sale sola de la geometría.</p>
       </div>
       <div class="featured__stage">
         <figure class="screen">
@@ -179,23 +184,23 @@
             <span class="tl tl--close"></span><span class="tl tl--min"></span><span class="tl tl--max"></span>
             <span class="window__title">Raytracing</span>
           </div>
-          <img src="/img/raytracing.jpg" width="900" height="599" alt="Raytracing en 2D: una fuente de luz blanca lanza rayos amarillos y un círculo rojo proyecta su sombra." loading="lazy" />
+          <img src="/img/raytracing.jpg" width="900" height="599" alt="Raytracing en 2D: una fuente de luz blanca lanza rayos amarillos y un círculo rojo proyecta su sombra." loading="lazy"  data-i18n-attr="alt:ray.alt"/>
         </figure>
       </div>
       <div class="featured__grid">
         <ul class="features">
-            <li><strong>Mueve la luz.</strong> Arrástrala con el ratón y la sombra la sigue.</li>
-            <li><strong>Más o menos rayos.</strong> Las flechas cambian el número de rayos de 10 en 10.</li>
-            <li><strong>Píxel a píxel.</strong> Todo se pinta a mano sobre una superficie de SDL2.</li>
+            <li data-i18n="ray.f1"><strong>Mueve la luz.</strong> Arrástrala con el ratón y la sombra la sigue.</li>
+            <li data-i18n="ray.f2"><strong>Más o menos rayos.</strong> Las flechas cambian el número de rayos de 10 en 10.</li>
+            <li data-i18n="ray.f3"><strong>Píxel a píxel.</strong> Todo se pinta a mano sobre una superficie de SDL2.</li>
         </ul>
         <div class="spec">
           <dl>
               <dt>Stack</dt><dd>C · SDL2</dd>
-              <dt>Demo</dt><dd>El <code>main.c</code> original, sin cambios, compilado a WebAssembly</dd>
+              <dt>Demo</dt><dd data-i18n="ray.demo.dd">El <code>main.c</code> original, sin cambios, compilado a WebAssembly</dd>
           </dl>
           <div class="actions">
-            <button class="btn" type="button" data-demo="raytracing" data-title="RayTracing-With-C">Probar demo</button>
-            <a class="btn btn--ghost" href="https://github.com/tanodev0/RayTracing-With-C">Código <span aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-demo="raytracing" data-title="RayTracing-With-C" data-i18n="ray.btn">Probar demo</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/RayTracing-With-C" data-i18n="code">Código <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -214,10 +219,10 @@
               <path d="M53 16h6M53 26h4M53 36h6M53 46h3" stroke="#8A93A8"/>
             </g>
           </svg>
-          <p class="eyebrow">Java · compiladores</p>
+          <p class="eyebrow" data-i18n="java.eyebrow">Java · compiladores</p>
         </div>
         <h2 id="t-javacompiler" class="featured__title" style="--r: 6.41; --r-min: 6.41">JavaCompiler</h2>
-        <p class="featured__lede">Lexer, intérprete y generador de ensamblador para <code>.ahm</code>, un lenguaje pequeño hecho desde cero.</p>
+        <p class="featured__lede" data-i18n="java.lede">Lexer, intérprete y generador de ensamblador para <code>.ahm</code>, un lenguaje pequeño hecho desde cero.</p>
       </div>
       <div class="featured__stage">
         <figure class="screen">
@@ -225,23 +230,23 @@
             <span class="tl tl--close"></span><span class="tl tl--min"></span><span class="tl tl--max"></span>
             <span class="window__title">JavaCompiler — main.ahm</span>
           </div>
-          <img src="/img/javacompiler.jpg" width="1200" height="706" alt="Demo de JavaCompiler: un programa .ahm a la izquierda; a la derecha, su resultado, los tokens del lexer y el ensamblador generado." loading="lazy" />
+          <img src="/img/javacompiler.jpg" width="1200" height="706" alt="Demo de JavaCompiler: un programa .ahm a la izquierda; a la derecha, su resultado, los tokens del lexer y el ensamblador generado." loading="lazy"  data-i18n-attr="alt:java.alt"/>
         </figure>
       </div>
       <div class="featured__grid">
         <ul class="features">
-            <li><strong>Lexer.</strong> Convierte el código fuente en tokens.</li>
-            <li><strong>Intérprete.</strong> Ejecuta variables, operaciones, <code>print</code> y <code>return</code>.</li>
-            <li><strong>Ensamblador.</strong> Traduce el programa a ensamblador x86.</li>
+            <li data-i18n="java.f1"><strong>Lexer.</strong> Convierte el código fuente en tokens.</li>
+            <li data-i18n="java.f2"><strong>Intérprete.</strong> Ejecuta variables, operaciones, <code>print</code> y <code>return</code>.</li>
+            <li data-i18n="java.f3"><strong>Ensamblador.</strong> Traduce el programa a ensamblador x86.</li>
         </ul>
         <div class="spec">
           <dl>
-              <dt>Stack</dt><dd>Java, sin dependencias</dd>
-              <dt>Demo</dt><dd>Tu bytecode real, ejecutado con CheerpJ</dd>
+              <dt>Stack</dt><dd data-i18n="java.stack.dd">Java, sin dependencias</dd>
+              <dt>Demo</dt><dd data-i18n="java.demo.dd">Tu bytecode real, ejecutado con CheerpJ</dd>
           </dl>
           <div class="actions">
-            <button class="btn" type="button" data-demo="javacompiler" data-title="JavaCompiler">Escribir y ejecutar .ahm</button>
-            <a class="btn btn--ghost" href="https://github.com/tanodev0/JavaCompiler">Código <span aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-demo="javacompiler" data-title="JavaCompiler" data-i18n="java.btn">Escribir y ejecutar .ahm</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/JavaCompiler" data-i18n="code">Código <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -261,7 +266,7 @@
           <p class="eyebrow">Bash · PowerShell · CLI</p>
         </div>
         <h2 id="t-sprout" class="featured__title" style="--r: 2.99; --r-min: 2.99">sprout</h2>
-        <p class="featured__lede">Crea un proyecto listo para ejecutar con un comando, en cualquiera de 47 lenguajes, y lo abre en tu editor.</p>
+        <p class="featured__lede" data-i18n="sprout.lede">Crea un proyecto listo para ejecutar con un comando, en cualquiera de 47 lenguajes, y lo abre en tu editor.</p>
       </div>
       <div class="featured__stage">
         <figure class="screen">
@@ -269,59 +274,59 @@
             <span class="tl tl--close"></span><span class="tl tl--min"></span><span class="tl tl--max"></span>
             <span class="window__title">sprout — zsh</span>
           </div>
-          <img src="/img/sprout.jpg" width="1200" height="717" alt="Terminal de sprout creando proyectos en Python, Rust y JavaScript, con el árbol de ficheros generado a la derecha." loading="lazy" />
+          <img src="/img/sprout.jpg" width="1200" height="717" alt="Terminal de sprout creando proyectos en Python, Rust y JavaScript, con el árbol de ficheros generado a la derecha." loading="lazy"  data-i18n-attr="alt:sprout.alt"/>
         </figure>
       </div>
       <div class="featured__grid">
         <ul class="features">
-            <li><strong>47 lenguajes.</strong> Una plantilla mínima por lenguaje, lista para arrancar.</li>
-            <li><strong>Git incluido.</strong> Repositorio y <code>.gitignore</code> del lenguaje desde el primer momento.</li>
-            <li><strong>Multiplataforma.</strong> Versión en Bash y en PowerShell.</li>
+            <li data-i18n="sprout.f1"><strong>47 lenguajes.</strong> Una plantilla mínima por lenguaje, lista para arrancar.</li>
+            <li data-i18n="sprout.f2"><strong>Git incluido.</strong> Repositorio y <code>.gitignore</code> del lenguaje desde el primer momento.</li>
+            <li data-i18n="sprout.f3"><strong>Multiplataforma.</strong> Versión en Bash y en PowerShell.</li>
         </ul>
         <div class="spec">
           <dl>
               <dt>Stack</dt><dd>Bash · PowerShell · v2.1.0</dd>
-              <dt>Demo</dt><dd>Simulación con las plantillas reales extraídas del script</dd>
+              <dt>Demo</dt><dd data-i18n="sprout.demo.dd">Simulación con las plantillas reales extraídas del script</dd>
           </dl>
           <div class="actions">
-            <button class="btn" type="button" data-demo="sprout" data-title="sprout">Probar en la terminal</button>
-            <a class="btn btn--ghost" href="https://github.com/tanodev0/sprout">Código <span aria-hidden="true">↗</span></a>
+            <button class="btn" type="button" data-demo="sprout" data-title="sprout" data-i18n="sprout.btn">Probar en la terminal</button>
+            <a class="btn btn--ghost" href="https://github.com/tanodev0/sprout" data-i18n="code">Código <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <p class="forks">Contribuciones a proyectos abiertos de la NASA, en revisión: <a href="https://github.com/nasa/kms/pull/122">kms #122</a>, <a href="https://github.com/nasa/condor/pull/52">condor #52</a> y <a href="https://github.com/nasa/doi-trace/pull/1">doi-trace #1</a>.</p>
+    <p class="forks" data-i18n="forks">Contribuciones a proyectos abiertos de la NASA, en revisión: <a href="https://github.com/nasa/kms/pull/122">kms #122</a>, <a href="https://github.com/nasa/condor/pull/52">condor #52</a> y <a href="https://github.com/nasa/doi-trace/pull/1">doi-trace #1</a>.</p>
 
     <section class="sec" id="seguridad" aria-labelledby="sec-title">
-      <h2 id="sec-title" class="section-title">Seguridad</h2>
+      <h2 id="sec-title" class="section-title" data-i18n="nav.security">Seguridad</h2>
       <div class="sec__body">
         <div>
-          <p class="sec__big">Busco el fallo antes que quien no debería encontrarlo.</p>
-          <p class="sec__work">Trabajo en la <a href="https://cate-atalanta.web.uah.es/">Cátedra UAH-Atalanta en Ciberseguridad y Ciberinteligencia</a>, en el Campus de Torrejón de Ardoz de la Universidad de Alcalá.</p>
+          <p class="sec__big" data-i18n="sec.big">Busco el fallo antes que quien no debería encontrarlo.</p>
+          <p class="sec__work" data-i18n="sec.work">Trabajo en la <a href="https://cate-atalanta.web.uah.es/">Cátedra UAH-Atalanta en Ciberseguridad y Ciberinteligencia</a>, en el Campus de Torrejón de Ardoz de la Universidad de Alcalá.</p>
         </div>
         <ul class="sec__list">
-          <li><span>Red team</span>Ejercicios ofensivos autorizados contra infraestructura y aplicaciones.</li>
-          <li><span>Bug bounty</span>Vulnerabilidades reportadas en programas públicos de recompensas.</li>
-          <li><span>VDP</span>Divulgación responsable con equipos que no ofrecen recompensa.</li>
+          <li data-i18n="sec.l1"><span>Red team</span>Ejercicios ofensivos autorizados contra infraestructura y aplicaciones.</li>
+          <li data-i18n="sec.l2"><span>Bug bounty</span>Vulnerabilidades reportadas en programas públicos de recompensas.</li>
+          <li data-i18n="sec.l3"><span>VDP</span>Divulgación responsable con equipos que no ofrecen recompensa.</li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="contact" id="contacto">
-    <p class="eyebrow">Contacto</p>
+    <p class="eyebrow" data-i18n="nav.contact">Contacto</p>
     <a class="contact__link" href="https://github.com/tanodev0">github.com/tanodev0</a>
-    <p class="contact__meta">Madrid, España · Hecho con Three.js y GSAP, servido desde GitHub Pages</p>
+    <p class="contact__meta" data-i18n="contact.meta">Madrid, España · Hecho con Three.js y GSAP, servido desde GitHub Pages</p>
   </footer>
 
   <dialog class="demo" aria-labelledby="demo-title">
     <div class="demo__bar">
       <h2 id="demo-title" class="demo__title">Demo</h2>
-      <a class="demo__open" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
-      <button class="demo__close" type="button" aria-label="Cerrar demo">Cerrar ✕</button>
+      <a class="demo__open" target="_blank" rel="noopener" data-i18n="demo.open">Abrir en pestaña nueva ↗</a>
+      <button class="demo__close" type="button" aria-label="Cerrar demo" data-i18n="demo.close" data-i18n-attr="aria-label:demo.close.label">Cerrar ✕</button>
     </div>
-    <iframe class="demo__frame" title="Demo interactiva" allow="autoplay; fullscreen; midi"></iframe>
+    <iframe class="demo__frame" title="Demo interactiva" allow="autoplay; fullscreen; midi" data-i18n-attr="title:demo.frame"></iframe>
   </dialog>
 
   <script type="module" src="/src/main.js"></script>

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { t } from "./i18n.js";
 
 const COLORS = { ink: 0x000000, line: 0x2c2c2e, wire: 0x86868b, ray: 0x2997ff, hit: 0xf2b544 };
 
@@ -78,7 +79,7 @@ export function createProbe(canvas, panel, { reduced }) {
     panel.classList.toggle("is-hit", !!hit);
     for (const o of [ray, tri, normal, dot]) o.visible = !!hit;
     if (!hit) {
-      out.state.textContent = "buscando"; out.tri.textContent = out.hit.textContent = out.dist.textContent = "—";
+      out.state.textContent = t("probe.searching"); out.tri.textContent = out.hit.textContent = out.dist.textContent = "—";
       return;
     }
     const { a: ia, b: ib, c: ic } = hit.face;
@@ -93,7 +94,7 @@ export function createProbe(canvas, panel, { reduced }) {
     normalGeo.setFromPoints([hit.point, n]);
 
     const local = solid.worldToLocal(hit.point.clone());
-    out.state.textContent = "impacto";
+    out.state.textContent = t("probe.impact");
     out.tri.textContent = "#" + String(hit.faceIndex).padStart(4, "0");
     out.hit.textContent = `${fmt(local.x)} ${fmt(local.y)} ${fmt(local.z)}`;
     out.dist.textContent = hit.distance.toFixed(3);
