@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<base href="/c-course/">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>patrones.c — Aprende C y prepárate para entrevistas</title>
+<meta name="description" content="Curso interactivo de C: patrones de entrevistas, C a fondo y la Common Core de 42. Escribes C y se compila en tu navegador.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='4' y='14' width='40' height='36' rx='9' fill='%2322A06B'/><path d='M44 32h14' stroke='%2318203A' stroke-width='6' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/cm/codemirror.min.css">
+<link rel="stylesheet" href="app.css">
+<script src="boot.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Inicio">
+    <span class="brand-box"><span class="brand-val">p</span><span class="brand-next"></span></span>
+    <span class="brand-name">patrones<span class="brand-ext">.c</span></span>
+  </a>
+  <nav class="stats" aria-label="Progreso">
+    <a class="site-link" id="site-link" href="/" hidden>← <span data-i18n="backSite">tanodev</span></a>
+    <span class="stat" id="stat-streak" title=""><span class="stat-ico" aria-hidden="true">🔥</span><b id="streak">0</b></span>
+    <span class="stat" id="stat-xp" title=""><span class="stat-ico" aria-hidden="true">◆</span><b id="xp">0</b> XP</span>
+    <span class="goal" id="goal" title=""><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="goal-bg"/><circle cx="18" cy="18" r="15" class="goal-fg" id="goal-fg"/></svg><span id="goal-txt">0</span></span>
+    <button class="icon-btn" id="theme" aria-label="Modo oscuro / Dark mode">☾</button>
+    <button class="lang" id="lang" aria-label="Idioma / Language">ES</button>
+    <button class="icon-btn" id="settings-btn" aria-label="Ajustes">⚙</button>
+  </nav>
+</header>
+<main id="app" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="settings">
+  <form method="dialog">
+    <h2 data-i18n="settings"></h2>
+    <label class="check"><input type="checkbox" id="opt-unlock"> <span data-i18n="unlockAll"></span></label>
+    <label class="field"><span data-i18n="dailyGoal"></span>
+      <select id="opt-goal"><option value="20">20 XP</option><option value="50">50 XP</option><option value="100">100 XP</option><option value="200">200 XP</option></select>
+    </label>
+    <p class="saved-note" id="opt-saved" data-i18n="savedHere" hidden></p>
+    <div class="dialog-row">
+      <button type="button" class="btn ghost small" id="opt-export" data-i18n="exportProgress"></button>
+      <button type="button" class="btn ghost small" id="opt-import" data-i18n="importProgress"></button>
+      <input type="file" id="opt-file" accept="application/json,.json" hidden>
+    </div>
+    <div class="dialog-row">
+      <button type="button" class="btn ghost danger" id="opt-reset" data-i18n="resetProgress"></button>
+      <button class="btn" data-i18n="close"></button>
+    </div>
+  </form>
+</dialog>
+<script src="vendor/cm/codemirror.min.js"></script>
+<script src="vendor/cm/clike.min.js"></script>
+<script src="vendor/cm/matchbrackets.min.js"></script>
+<script src="vendor/cm/closebrackets.min.js"></script>
+<script src="vendor/cm/active-line.min.js"></script>
+<script src="bigo.js"></script>
+<script src="runner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

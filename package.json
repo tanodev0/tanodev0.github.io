@@ -3,7 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "clang": "node scripts/c-course-clang.mjs",
+    "predev": "npm run clang",
     "dev": "vite",
+    "prebuild": "npm run clang",
     "build": "vite build",
     "preview": "vite preview"
   },
@@ -13,6 +16,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@yowasp/clang": "22.0.0-git20695-13",
     "vite": "^8.4.0"
   }
 }

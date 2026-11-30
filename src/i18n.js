@@ -86,6 +86,22 @@ export const EN = {
   "sprout.demo.dd": "Simulation using the real templates extracted from the script",
   "sprout.btn": "Try it in the terminal",
 
+  "nav.course": "C course",
+  "course.eyebrow": "Interactive course · C · WebAssembly",
+  "course.title": "Learn C",
+  "course.lede": "And get ready for technical interviews. 343 exercises with tests that compile in your browser, nothing to install.",
+  "course.alt": "The course's Two Sum exercise: the problem and its examples on the left; on the right, the C solution with every test passing.",
+  "course.f1": "<strong>Interview patterns.</strong> 17 levels and 218 exercises, 141 from LeetCode: two pointers, sliding window, graphs, dynamic programming…",
+  "course.f2": "<strong>C in depth.</strong> Pointers, dynamic memory, structs, bits and macros across 89 exercises.",
+  "course.f3": "<strong>42 Common Core.</strong> Libft, ft_printf, get_next_line and push_swap, with their tests.",
+  "course.f4": "<strong>Catches your memory bugs.</strong> Writes past a block, use-after-free, leaks and integer overflow, like a sanitizer.",
+  "course.stack.dd": "C11 · clang 22 compiled to WebAssembly, no server",
+  "course.progress": "Progress",
+  "course.progress.dd": "Saved in your browser, no accounts. You can export and import it.",
+  "course.lang": "Languages",
+  "course.lang.dd": "Spanish and English",
+  "course.btn": 'Start the course <span aria-hidden="true">→</span>',
+
   "forks": 'Contributions to NASA open-source projects, under review: <a href="https://github.com/nasa/kms/pull/122">kms #122</a>, <a href="https://github.com/nasa/condor/pull/52">condor #52</a> and <a href="https://github.com/nasa/doi-trace/pull/1">doi-trace #1</a>.',
 
   "sec.big": "I look for the flaw before someone who shouldn't finds it.",

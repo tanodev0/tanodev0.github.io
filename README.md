@@ -20,6 +20,13 @@ Cada proyecto se puede probar en el navegador. Las demos viven en `public/demos/
 | JavaCompiler | Bytecode Java real con CheerpJ |
 | sprout | Simulación con las plantillas reales extraídas del script |
 
+## Curso de C (`/c-course/`)
+
+`public/c-course/` es el curso interactivo de C, generado desde el proyecto `leetcode` con `python3 build_web.py`.
+Compila C en el navegador con clang en WebAssembly: `npm run clang` (se ejecuta solo antes de `dev` y `build`)
+copia el compilador de `@yowasp/clang` a `public/c-course/clang/`, comprimido y fuera de git.
+Las rutas del curso (`/c-course/ex/<id>`) las resuelve `vite.config.js` en local y `public/404.html` en GitHub Pages.
+
 ## Desarrollo
 
 ```bash
