@@ -42,6 +42,7 @@ export const EN = {
   "musamy.f2": "<strong>Plug in your MIDI piano.</strong> What you play rises in orange from the keyboard, sustain pedal included.",
   "musamy.f3": "<strong>Record on top.</strong> Each take shows up as a new track you can edit.",
   "musamy.f4": "<strong>Edit and save.</strong> Move, stretch, add and delete notes, undo, and export the result as <code>.mid</code> or PNG.",
+  "musamy.f5": "<strong>Turn songs into MIDI.</strong> Paste a YouTube, Spotify or SoundCloud link, or drop an mp3, and Muscriptor transcribes it, with the dynamics of every note.",
   "musamy.packaging": "Packaging",
   "musamy.packaging.dd": "PyInstaller → <code>Musamy.app</code> with the sound bank inside",
   "musamy.demo.dd": "Your real Python code, running on Pyodide",

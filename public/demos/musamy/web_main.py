@@ -70,6 +70,18 @@ piano_roll.SAVE_DIR = "/home/pyodide/Musamy"
 piano_roll.ask_file = lambda: js.musamyPickFile() and None
 piano_roll.save_midi = _download_after(piano_roll.save_midi)
 piano_roll.export_png = _download_after(piano_roll.export_png)
+piano_roll.read_clipboard = lambda: ""
+
+
+def _import_only_on_mac(self, *args, **kwargs):
+    # En el navegador no hay yt-dlp ni Muscriptor (PyTorch): solo en la app de Mac.
+    self.importing = None
+    self.flash(js.tr("Convertir canciones a MIDI solo funciona en la app de Mac",
+                     "Converting songs to MIDI only works in the Mac app"), 4000)
+
+
+piano_roll.App.open_import = _import_only_on_mac
+piano_roll.App.start_import = _import_only_on_mac
 
 app = piano_roll.App()
 
