@@ -30,7 +30,7 @@ const T = {
     locked: "Bloqueado: resuelve el anterior primero.", streakTitle: "Racha de días seguidos", goalTitle: "Meta diaria",
     original: "propio", easy: "fácil", medium: "media", hard: "difícil", serverDown: "No hay conexión con el servidor. ¿Está corriendo python3 server.py?",
     keysHint: "⌘/Ctrl + Enter", backToEx: "Volver", darkMode: "Modo oscuro", lightMode: "Modo claro",
-    newEx: "nuevo", homeTitle: "¿Qué quieres aprender hoy?", homeSub: "Elige una carrera. El XP, la racha y la meta diaria son comunes: cambia cuando quieras.", tracksCrumb: "Carreras", levelsN: "niveles", exercisesN: "ejercicios", continueBtn: "Continuar", nextUp: "Siguiente", trackDone: "¡Carrera completada!", tocTitle: "Niveles", example: "Ejemplo", exIn: "Entrada:", exOut: "Salida:", exWhy: "Explicación:", tocOpen: "Índice de niveles", basic: "educativo", stageLearn: "Educativos para la categoría", stageLearnSub: "Piezas pequeñas: una idea cada una", stagePractice: "Ejercicios de la categoría", stagePracticeSub: "Combinan las piezas para resolver problemas reales", buildsTitle: "Piezas que combinas aquí", usedInTitle: "Esta pieza se usa en", bigoTime: "Tiempo", bigoSpace: "Memoria", bigoTarget: "Objetivo", bigoPerOp: "por operación",
+    newEx: "nuevo", optional: "opcional", optionalN: "opcionales", homeTitle: "¿Qué quieres aprender hoy?", homeSub: "Elige una carrera. El XP, la racha y la meta diaria son comunes: cambia cuando quieras.", tracksCrumb: "Carreras", levelsN: "niveles", exercisesN: "ejercicios", continueBtn: "Continuar", nextUp: "Siguiente", trackDone: "¡Carrera completada!", tocTitle: "Niveles", example: "Ejemplo", exIn: "Entrada:", exOut: "Salida:", exWhy: "Explicación:", tocOpen: "Índice de niveles", basic: "educativo", stageLearn: "Educativos para la categoría", stageLearnSub: "Piezas pequeñas: una idea cada una", stagePractice: "Ejercicios de la categoría", stagePracticeSub: "Combinan las piezas para resolver problemas reales", buildsTitle: "Piezas que combinas aquí", usedInTitle: "Esta pieza se usa en", bigoTime: "Tiempo", bigoSpace: "Memoria", bigoTarget: "Objetivo", bigoPerOp: "por operación",
     bigoOk: "Cumple el objetivo", bigoWorse: "Peor que el objetivo: los tests grandes pueden dar timeout",
     bigoBetter: "Mejor que el objetivo", splitTip: "Arrastra para cambiar el tamaño de los tests. Doble clic para plegarlos o desplegarlos.", bigoTip: "Estimación automática a partir de la estructura del código (bucles, recursión, llamadas). Pulsa una línea para ir a ella.",
     bn_loop: "bucle que recorre la entrada", bn_log: "divide el problema a la mitad (log n)", bn_amortized: "amortizado: cada elemento entra y sale una vez",
@@ -71,7 +71,7 @@ const T = {
     locked: "Locked: solve the previous one first.", streakTitle: "Days in a row", goalTitle: "Daily goal",
     original: "original", easy: "easy", medium: "medium", hard: "hard", serverDown: "Can't reach the server. Is python3 server.py running?",
     keysHint: "⌘/Ctrl + Enter", backToEx: "Back", darkMode: "Dark mode", lightMode: "Light mode",
-    newEx: "new", homeTitle: "What do you want to learn today?", homeSub: "Pick a track. XP, streak and daily goal are shared: switch whenever you like.", tracksCrumb: "Tracks", levelsN: "levels", exercisesN: "exercises", continueBtn: "Continue", nextUp: "Next", trackDone: "Track completed!", tocTitle: "Levels", example: "Example", exIn: "Input:", exOut: "Output:", exWhy: "Explanation:", tocOpen: "Level index", basic: "basics", stageLearn: "Learn the category", stageLearnSub: "Small pieces: one idea each", stagePractice: "Category exercises", stagePracticeSub: "Combine the pieces to solve real problems", buildsTitle: "Pieces you combine here", usedInTitle: "This piece is used in", bigoTime: "Time", bigoSpace: "Memory", bigoTarget: "Target", bigoPerOp: "per operation",
+    newEx: "new", optional: "optional", optionalN: "optional", homeTitle: "What do you want to learn today?", homeSub: "Pick a track. XP, streak and daily goal are shared: switch whenever you like.", tracksCrumb: "Tracks", levelsN: "levels", exercisesN: "exercises", continueBtn: "Continue", nextUp: "Next", trackDone: "Track completed!", tocTitle: "Levels", example: "Example", exIn: "Input:", exOut: "Output:", exWhy: "Explanation:", tocOpen: "Level index", basic: "basics", stageLearn: "Learn the category", stageLearnSub: "Small pieces: one idea each", stagePractice: "Category exercises", stagePracticeSub: "Combine the pieces to solve real problems", buildsTitle: "Pieces you combine here", usedInTitle: "This piece is used in", bigoTime: "Time", bigoSpace: "Memory", bigoTarget: "Target", bigoPerOp: "per operation",
     bigoOk: "Meets the target", bigoWorse: "Worse than the target: the big tests may time out",
     bigoBetter: "Better than the target", splitTip: "Drag to resize the test panel. Double-click to collapse or expand it.", bigoTip: "Automatic estimate from the code's structure (loops, recursion, calls). Click a line to jump to it.",
     bn_loop: "loop over the input", bn_log: "halves the problem (log n)", bn_amortized: "amortized: each element enters and leaves once",
@@ -103,11 +103,11 @@ const L = (obj) => (obj && typeof obj === "object" ? obj[S.settings.lang] ?? obj
 // ------------------------------------------------------------------ state
 const DEFAULT = { xp: 0, streak: { count: 0, last: null }, days: {}, done: {}, code: {}, attempts: {}, hintsShown: {}, seen: {}, settings: { lang: "es", unlockAll: false, goal: 50 } };
 let S = structuredClone(DEFAULT);
-let TRACKS = [], TRACK = null, COURSE = [], FLAT = [];
+let TRACKS = [], TRACK = null, COURSE = [], FLAT = [], MAIN = [];
 function setTrack(id) {
   const tr = TRACKS.find((x) => x.id === id) || TRACKS[0];
   if (TRACK === tr) return tr;
-  TRACK = tr; COURSE = tr.units; FLAT = COURSE.flatMap((u) => u.exercises);
+  TRACK = tr; COURSE = tr.units; FLAT = COURSE.flatMap((u) => u.exercises); MAIN = FLAT.filter((e) => !e.optional);
   S.settings.track = tr.id;
   return tr;
 }
@@ -169,16 +169,23 @@ function awardXP(n) {
 // ------------------------------------------------------------------ course helpers
 const unitOf = (ex) => COURSE.find((u) => u.exercises.includes(ex));
 const isDone = (ex) => !!S.done[ex.id];
-let FRONTIER = -1;   // index of the furthest solved exercise
-const computeFrontier = () => (FRONTIER = FLAT.reduce((m, e, i) => (isDone(e) ? i : m), -1));
+// Optional exercises ("optional": true, another way to solve the one before) never block:
+// the unlock chain and the progress counts only use MAIN (the required ones).
+const req = (list) => list.filter((e) => !e.optional);
+let FRONTIER = -1;   // index in MAIN of the furthest solved exercise
+const computeFrontier = () => (FRONTIER = MAIN.reduce((m, e, i) => (isDone(e) ? i : m), -1));
 const isNew = (ex) => !!ex.added && !isDone(ex) && !S.seen[ex.id];
 function isUnlocked(ex) {
-  if (FLAT.indexOf(ex) <= FRONTIER + 1) return true;
-  if (S.settings.unlockAll) return true;
-  const i = FLAT.indexOf(ex);
-  return i <= 0 || isDone(FLAT[i - 1]) || isDone(ex);
+  if (S.settings.unlockAll || isDone(ex)) return true;
+  if (ex.optional) {   // open as soon as the required exercise it follows is open
+    let j = FLAT.indexOf(ex);
+    while (j >= 0 && FLAT[j].optional) j--;
+    return j < 0 || isUnlocked(FLAT[j]);
+  }
+  const i = MAIN.indexOf(ex);
+  return i <= FRONTIER + 1 || i <= 0 || isDone(MAIN[i - 1]);
 }
-const currentEx = () => FLAT.find((e, i) => i > FRONTIER && !isDone(e) && isUnlocked(e)) || FLAT.find((e) => !isDone(e) && isUnlocked(e)) || null;
+const currentEx = () => MAIN.find((e, i) => i > FRONTIER && !isDone(e) && isUnlocked(e)) || MAIN.find((e) => !isDone(e) && isUnlocked(e)) || null;
 const levelNo = (u) => COURSE.indexOf(u) + 1;
 const xpOf = (ex) => ex.xp || ({ basic: 5, easy: 10, medium: 20, hard: 40 }[ex.difficulty] ?? 10);
 
@@ -268,18 +275,19 @@ const OFFSETS = [0, 70, 110, 70, 0, -70, -110, -70];
 function renderHome() {
   const prev = S.settings.track;
   const cards = TRACKS.map((tr) => {
-    const flat = tr.units.flatMap((u) => u.exercises);
+    const flat = req(tr.units.flatMap((u) => u.exercises));
     const done = flat.filter(isDone).length, total = flat.length;
+    const opt = tr.units.reduce((k, u) => k + u.exercises.filter((e) => e.optional).length, 0);
     setTrack(tr.id); computeFrontier();
     const next = currentEx();
     const pct = total ? Math.round((done / total) * 100) : 0;
-    const unitsDone = tr.units.filter((u) => u.exercises.every(isDone)).length;
+    const unitsDone = tr.units.filter((u) => req(u.exercises).every(isDone)).length;
     return `<a class="track-card" href="#/t/${tr.id}" style="--unit:${tr.color}">
       <div class="track-icon">${cellHTML(esc(tr.icon || "{}"))}</div>
       <div class="track-body">
         <h2>${esc(L(tr.title))}</h2>
         <p>${esc(L(tr.sub))}</p>
-        <div class="track-meta"><span>${tr.units.length} ${esc(t("levelsN"))}</span><span>${total} ${esc(t("exercisesN"))}</span><span>${unitsDone}/${tr.units.length} ✓</span></div>
+        <div class="track-meta"><span>${tr.units.length} ${esc(t("levelsN"))}</span><span>${total} ${esc(t("exercisesN"))}</span>${opt ? `<span>+${opt} ${esc(t("optionalN"))}</span>` : ""}<span>${unitsDone}/${tr.units.length} ✓</span></div>
         <div class="track-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
         <div class="track-foot">
           <span class="track-next">${next ? `${esc(t("nextUp"))}: <b>${esc(L(next.title).replace(/^(Pieza|Piece): /, ""))}</b>` : esc(t("trackDone"))}</span>
@@ -295,7 +303,7 @@ function renderHome() {
 
 function renderMap() {
   computeFrontier();
-  const total = FLAT.length, done = FLAT.filter(isDone).length;
+  const total = MAIN.length, done = MAIN.filter(isDone).length;
   const cur = currentEx();
   let html = `<div class="map">
     <section class="hero">
@@ -303,12 +311,12 @@ function renderMap() {
       <div class="hero-meter"><b>${done}/${total}</b>${esc(t("solved"))}</div>
     </section>`;
   COURSE.forEach((u, ui) => {
-    const uDone = u.exercises.filter(isDone).length;
+    const uReq = req(u.exercises), uDone = uReq.filter(isDone).length;
     const unlocked = u.exercises.some(isUnlocked);
     html += `<section class="unit ${unlocked ? "" : "locked"}" id="unit-${u.id}" style="--unit:${u.color}">
       <div class="unit-head">
         <div><div class="decl">struct ${t("level")}_${String(ui + 1).padStart(2, "0")} { ${esc(L(u.pattern))} }</div><h2>${esc(L(u.title))}</h2></div>
-        <span class="unit-prog">${uDone}/${u.exercises.length}</span>
+        <span class="unit-prog">${uDone}/${uReq.length}</span>
         <a class="btn small" href="#/theory/${u.id}">${esc(t("cheat"))}</a>
       </div>
       <div class="path" data-unit="${u.id}"><svg class="links" aria-hidden="true"></svg>`;
@@ -318,18 +326,18 @@ function renderMap() {
       const exStage = ex.difficulty === "basic" ? "learn" : "practice";
       if (staged && exStage !== stage) {
         stage = exStage; num = 0;
-        const list = u.exercises.filter((e) => (e.difficulty === "basic") === (stage === "learn"));
+        const list = req(u.exercises.filter((e) => (e.difficulty === "basic") === (stage === "learn")));
         html += `<div class="stage stage-${stage}"><b>${esc(t(stage === "learn" ? "stageLearn" : "stagePractice"))}</b>
           <span>${esc(t(stage === "learn" ? "stageLearnSub" : "stagePracticeSub"))} · ${list.filter(isDone).length}/${list.length}</span></div>`;
       }
-      num++;
+      if (!ex.optional) num++;
       const st = isDone(ex) ? "done" : isUnlocked(ex) ? (ex === cur ? "current" : "open") : "locked";
-      const glyph = isDone(ex) ? "✓" : st === "locked" ? "∅" : ex.difficulty === "hard" ? "★" : String(num);
-      html += `<div class="node-row"><a class="node ${st}" data-ex="${ex.id}" href="#/ex/${ex.id}" style="left:calc(50% + ${OFFSETS[i % OFFSETS.length]}px)"
+      const glyph = isDone(ex) ? "✓" : st === "locked" ? "∅" : ex.optional ? "+" : ex.difficulty === "hard" ? "★" : String(num);
+      html += `<div class="node-row"><a class="node ${st}${ex.optional ? " opt" : ""}" data-ex="${ex.id}" href="#/ex/${ex.id}" style="left:calc(50% + ${OFFSETS[i % OFFSETS.length]}px)"
         aria-label="${esc(L(ex.title))}${st === "locked" ? " — " + esc(t("locked")) : ""}">
         ${ex === cur ? `<span class="you">${esc(t("you"))}</span>` : ""}
         ${cellHTML(glyph)}
-        <span class="lbl">${isNew(ex) ? `<span class="new-badge">${esc(t("newEx"))}</span>` : ""}${esc(L(ex.title).replace(/^(Pieza|Piece): /, ""))}<small><span class="diff ${ex.difficulty}"></span>${ex.difficulty === "basic" ? t("basic") : ex.lc ? "LC " + ex.lc : t("original")}</small></span>
+        <span class="lbl">${isNew(ex) ? `<span class="new-badge">${esc(t("newEx"))}</span>` : ""}${ex.optional ? `<span class="opt-badge">${esc(t("optional"))}</span>` : ""}${esc(L(ex.title).replace(/^(Pieza|Piece): /, ""))}<small><span class="diff ${ex.difficulty}"></span>${ex.difficulty === "basic" ? t("basic") : ex.lc ? "LC " + ex.lc : t("original")}</small></span>
       </a></div>`;
     });
     html += `</div></section>`;
@@ -346,7 +354,7 @@ function renderMap() {
 let tocObserver = null;
 function tocHTML(cur) {
   const items = COURSE.map((u, ui) => {
-    const d = u.exercises.filter(isDone).length, n = u.exercises.length;
+    const r = req(u.exercises), d = r.filter(isDone).length, n = r.length;
     const here = cur && unitOf(cur) === u, full = d === n;
     return `<li><button class="toc-item ${here ? "here" : ""} ${full ? "full" : ""}" data-unit="${u.id}" style="--unit:${u.color}">
       <span class="toc-no">${String(ui + 1).padStart(2, "0")}</span>
@@ -416,7 +424,7 @@ function renderExercise(id) {
   if (isNew(ex)) { S.seen[ex.id] = 1; save(); }
   if (!isUnlocked(ex)) { toast(t("locked")); return go(mapHref()); }
   const u = unitOf(ex), idx = u.exercises.indexOf(ex);
-  const pct = (u.exercises.filter(isDone).length / u.exercises.length) * 100;
+  const pct = (req(u.exercises).filter(isDone).length / req(u.exercises).length) * 100;
   $("#app").innerHTML = `<div style="--unit:${u.color}">
     <div class="lesson-top"><a class="x-btn" href="${mapHref()}" aria-label="${esc(t("backMap"))}">✕</a><div class="bar"><i style="width:${pct}%"></i></div>
       <span class="chip">${t("level")} ${levelNo(u)} · ${idx + 1}/${u.exercises.length}</span></div>
@@ -622,7 +630,7 @@ async function run(ex) {
     confetti();
     showTab(ex, "desc");
     const u = unitOf(ex);
-    if (u.exercises.every(isDone)) return go(`#/done/${ex.id}`);
+    if (!ex.optional && req(u.exercises).every(isDone)) return go(`#/done/${ex.id}`);
     toast(`${t("exDone")} +${xpOf(ex) + (S.attempts[ex.id] === 1 ? 5 : 0)} XP`);
     showNext(ex);
   } else save();

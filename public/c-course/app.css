@@ -287,6 +287,11 @@ dialog h2 { font: 800 24px var(--display); margin: 0 0 14px; }
 .bigo-notes { display: flex; flex-direction: column; gap: 2px; padding: 0 12px 10px; }
 .bigo-note { text-align: left; background: none; border: 0; color: #AEB7D6; font: inherit; padding: 2px 0; cursor: pointer; }
 .bigo-note:hover { color: #fff; text-decoration: underline; }
+/* optional exercise: another way to solve the one before; never blocks progress */
+.node.opt .cell { height: 54px; border-style: dashed; border-color: var(--unit); }
+.node.opt:not(.done) .val { color: var(--unit); }
+.node.opt.locked .cell { border-color: var(--ink-3); }
+.opt-badge { display: inline-block; margin-right: 5px; padding: 0 6px; border-radius: 6px; border: 1.5px dashed var(--unit); color: var(--ink-2); font: 700 10px/1.5 var(--mono); text-transform: uppercase; vertical-align: 1px; }
 .new-badge { display: inline-block; margin-right: 5px; padding: 0 6px; border-radius: 6px; background: var(--warn); color: #3A2400; font: 700 10px/1.6 var(--mono); text-transform: uppercase; vertical-align: 1px; }
 
 /* unit stages: learn pieces → category exercises */
