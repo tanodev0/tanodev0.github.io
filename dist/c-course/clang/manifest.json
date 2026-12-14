@@ -1,0 +1,30 @@
+{
+ "version": "22.0.0-git20695-13",
+ "files": {
+  "llvm-resources.tar": {
+   "gz": "llvm-resources.tar.gz",
+   "size": 29634560,
+   "gzSize": 4242372
+  },
+  "llvm.core.wasm": {
+   "gz": "llvm.core.wasm.gz",
+   "size": 74467624,
+   "gzSize": 22481098
+  },
+  "llvm.core2.wasm": {
+   "gz": "llvm.core2.wasm.gz",
+   "size": 37626,
+   "gzSize": 13745
+  },
+  "llvm.core3.wasm": {
+   "gz": "llvm.core3.wasm.gz",
+   "size": 5458,
+   "gzSize": 1590
+  },
+  "llvm.core4.wasm": {
+   "gz": "llvm.core4.wasm.gz",
+   "size": 787,
+   "gzSize": 467
+  }
+ }
+}

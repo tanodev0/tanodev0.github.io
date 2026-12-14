@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TanoDev — página no encontrada</title>
+  <script>
+    // GitHub Pages sirve este archivo para cualquier ruta que no existe. Las del curso
+    // de C (/c-course/ex/<id>…) son rutas de la app: se le pasan por ?r= y ella las restaura.
+    (function () {
+      var base = "/c-course/", p = location.pathname;
+      if (p.indexOf(base) === 0) location.replace(base + "?r=" + encodeURIComponent(p.slice(base.length)) + location.hash);
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100svh; display: grid; place-content: center; gap: 12px; text-align: center;
+      background: #000; color: #F5F5F7; font: 400 17px/1.47 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; letter-spacing: -0.022em; }
+    h1 { margin: 0; font: 700 clamp(56px, 10vw, 120px)/1 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; letter-spacing: -0.05em; }
+    p { margin: 0; color: #86868B; }
+    a { color: #2997FF; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>404</h1>
+  <p>Esta página no existe · This page doesn't exist</p>
+  <p><a href="/">← tanodev0.github.io</a></p>
+</body>
+</html>
