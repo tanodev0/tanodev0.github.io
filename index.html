@@ -36,7 +36,7 @@
     <a class="bar__logo" href="#top" aria-label="TanoDev, inicio" data-i18n-attr="aria-label:bar.home">tano<span>dev</span></a>
     <nav aria-label="Secciones" data-i18n-attr="aria-label:bar.sections">
       <a href="#trabajo" data-i18n="nav.work">Trabajo</a>
-      <a href="#curso-c" data-i18n="nav.course">Curso de C</a>
+      <a href="#dojo" data-i18n="nav.course">Code Dojo</a>
       <a href="#seguridad" data-i18n="nav.security">Seguridad</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
@@ -298,7 +298,7 @@
       </div>
     </section>
 
-    <section class="featured" id="curso-c" aria-labelledby="t-c-course">
+    <section class="featured" id="dojo" aria-labelledby="t-c-course">
       <div class="featured__intro">
         <div class="featured__badge">
           <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
@@ -308,18 +308,18 @@
             <path d="m45 27 6 5-6 5" fill="none" stroke="#F2B544" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             <circle cx="56" cy="32" r="3" fill="#28C840"/>
           </svg>
-          <p class="eyebrow" data-i18n="course.eyebrow">Curso interactivo · C · WebAssembly</p>
+          <p class="eyebrow" data-i18n="course.eyebrow">Curso interactivo · C · C++ · Python · Java</p>
         </div>
-        <h2 id="t-c-course" class="featured__title" style="--r: 4.75; --r-min: 4.75"><span data-i18n="course.title">Aprende C</span></h2>
-        <p class="featured__lede" data-i18n="course.lede">Y prepárate para entrevistas técnicas. 566 ejercicios con tests que se compilan en tu navegador, sin instalar nada.</p>
+        <h2 id="t-c-course" class="featured__title" style="--r: 4.75; --r-min: 4.75"><span data-i18n="course.title">Code Dojo</span></h2>
+        <p class="featured__lede" data-i18n="course.lede">Aprende a programar y prepárate para entrevistas técnicas en el lenguaje que elijas. 566 ejercicios con tests que se ejecutan en tu navegador, sin instalar nada.</p>
       </div>
       <div class="featured__stage">
         <figure class="screen">
           <div class="window__bar" aria-hidden="true">
             <span class="tl tl--close"></span><span class="tl tl--min"></span><span class="tl tl--max"></span>
-            <span class="window__title">patrones.c — Two Sum</span>
+            <span class="window__title">Code Dojo — Two Sum</span>
           </div>
-          <img src="/img/c-course.jpg" width="1400" height="860" alt="Ejercicio Two Sum del curso: el enunciado con sus ejemplos a la izquierda y, a la derecha, la solución en C con todos los tests en verde." loading="lazy" data-i18n-attr="alt:course.alt"/>
+          <img src="/img/dojo.jpg" width="1400" height="860" alt="Ejercicio Two Sum del curso: el enunciado con sus ejemplos a la izquierda y, a la derecha, la solución en C con todos los tests en verde." loading="lazy" data-i18n-attr="alt:course.alt"/>
         </figure>
       </div>
       <div class="featured__grid">
@@ -328,17 +328,19 @@
             <li data-i18n="course.f2"><strong>C a fondo.</strong> Punteros, memoria dinámica, structs, bits y macros en 89 ejercicios.</li>
             <li data-i18n="course.f5"><strong>Algoritmos.</strong> Ordenación, búsqueda, backtracking, greedy, programación dinámica, grafos y cadenas en 118 ejercicios, muchos resueltos de varias formas.</li>
             <li data-i18n="course.f6"><strong>Estructuras de datos.</strong> Vectores, listas, pilas, colas, tablas hash, árboles, AVL, montículos, tries y grafos, desde cero en 105 ejercicios.</li>
+            <li data-i18n="course.f7"><strong>Tu lenguaje.</strong> Patrones, algoritmos y estructuras de datos se resuelven en C, C++, Python o Java: cambias de lenguaje en el editor y el progreso es el mismo.</li>
             <li data-i18n="course.f3"><strong>42 Common Core.</strong> Libft, ft_printf, get_next_line y push_swap, con sus tests.</li>
             <li data-i18n="course.f4"><strong>Caza tus errores de memoria.</strong> Escrituras fuera del bloque, use-after-free, fugas y desbordamientos de enteros, como un sanitizer.</li>
         </ul>
         <div class="spec">
           <dl>
-              <dt>Stack</dt><dd data-i18n="course.stack.dd">C11 · clang 22 compilado a WebAssembly, sin servidor</dd>
+              <dt>Stack</dt><dd data-i18n="course.stack.dd">clang 22 y Pyodide en WebAssembly, Java con CheerpJ, sin servidor</dd>
               <dt data-i18n="course.progress">Progreso</dt><dd data-i18n="course.progress.dd">Se guarda en tu navegador, sin cuentas. Puedes exportarlo e importarlo.</dd>
-              <dt data-i18n="course.lang">Idiomas</dt><dd data-i18n="course.lang.dd">Español e inglés</dd>
+              <dt data-i18n="course.pl">Lenguajes</dt><dd data-i18n="course.pl.dd">C · C++ · Python · Java</dd>
+              <dt data-i18n="course.lang">Interfaz</dt><dd data-i18n="course.lang.dd">Español e inglés</dd>
           </dl>
           <div class="actions">
-            <a class="btn" href="/c-course/" data-i18n="course.btn">Empezar el curso <span aria-hidden="true">→</span></a>
+            <a class="btn" href="/dojo/" data-i18n="course.btn">Empezar el curso <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>

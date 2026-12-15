@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>TanoDev — página no encontrada</title>
   <script>
-    // GitHub Pages sirve este archivo para cualquier ruta que no existe. Las del curso
-    // de C (/c-course/ex/<id>…) son rutas de la app: se le pasan por ?r= y ella las restaura.
+    // GitHub Pages sirve este archivo para cualquier ruta que no existe. Las de Code Dojo
+    // (/dojo/ex/<id>…) son rutas de la app: se le pasan por ?r= y ella las restaura.
+    // /c-course/ es el nombre antiguo del curso: sus enlaces siguen funcionando.
     (function () {
-      var base = "/c-course/", p = location.pathname;
+      var base = "/dojo/", p = location.pathname.replace(/^\/c-course\//, base);
       if (p.indexOf(base) === 0) location.replace(base + "?r=" + encodeURIComponent(p.slice(base.length)) + location.hash);
     })();
   </script>

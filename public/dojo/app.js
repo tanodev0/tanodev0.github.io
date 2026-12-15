@@ -30,7 +30,7 @@ const T = {
     locked: "Bloqueado: resuelve el anterior primero.", streakTitle: "Racha de días seguidos", goalTitle: "Meta diaria",
     original: "propio", easy: "fácil", medium: "media", hard: "difícil", serverDown: "No hay conexión con el servidor. ¿Está corriendo python3 server.py?",
     keysHint: "⌘/Ctrl + Enter", backToEx: "Volver", darkMode: "Modo oscuro", lightMode: "Modo claro",
-    newEx: "nuevo", optional: "opcional", optionalN: "opcionales", homeTitle: "¿Qué quieres aprender hoy?", homeSub: "Elige una carrera. El XP, la racha y la meta diaria son comunes: cambia cuando quieras.", tracksCrumb: "Carreras", levelsN: "niveles", exercisesN: "ejercicios", continueBtn: "Continuar", nextUp: "Siguiente", trackDone: "¡Carrera completada!", tocTitle: "Niveles", example: "Ejemplo", exIn: "Entrada:", exOut: "Salida:", exWhy: "Explicación:", tocOpen: "Índice de niveles", basic: "educativo", stageLearn: "Educativos para la categoría", stageLearnSub: "Piezas pequeñas: una idea cada una", stagePractice: "Ejercicios de la categoría", stagePracticeSub: "Combinan las piezas para resolver problemas reales", buildsTitle: "Piezas que combinas aquí", usedInTitle: "Esta pieza se usa en", bigoTime: "Tiempo", bigoSpace: "Memoria", bigoTarget: "Objetivo", bigoPerOp: "por operación",
+    language: "Lenguaje", newEx: "nuevo", optional: "opcional", optionalN: "opcionales", homeTitle: "¿Qué quieres aprender hoy?", homeSub: "Elige una carrera. El XP, la racha y la meta diaria son comunes: cambia cuando quieras.", tracksCrumb: "Carreras", levelsN: "niveles", exercisesN: "ejercicios", continueBtn: "Continuar", nextUp: "Siguiente", trackDone: "¡Carrera completada!", tocTitle: "Niveles", example: "Ejemplo", exIn: "Entrada:", exOut: "Salida:", exWhy: "Explicación:", tocOpen: "Índice de niveles", basic: "educativo", stageLearn: "Educativos para la categoría", stageLearnSub: "Piezas pequeñas: una idea cada una", stagePractice: "Ejercicios de la categoría", stagePracticeSub: "Combinan las piezas para resolver problemas reales", buildsTitle: "Piezas que combinas aquí", usedInTitle: "Esta pieza se usa en", bigoTime: "Tiempo", bigoSpace: "Memoria", bigoTarget: "Objetivo", bigoPerOp: "por operación",
     bigoOk: "Cumple el objetivo", bigoWorse: "Peor que el objetivo: los tests grandes pueden dar timeout",
     bigoBetter: "Mejor que el objetivo", splitTip: "Arrastra para cambiar el tamaño de los tests. Doble clic para plegarlos o desplegarlos.", bigoTip: "Estimación automática a partir de la estructura del código (bucles, recursión, llamadas). Pulsa una línea para ir a ella.",
     bn_loop: "bucle que recorre la entrada", bn_log: "divide el problema a la mitad (log n)", bn_amortized: "amortizado: cada elemento entra y sale una vez",
@@ -41,7 +41,7 @@ const T = {
     line: "línea",
     exportProgress: "Exportar progreso", importProgress: "Importar progreso", importDone: "Progreso importado", importBad: "Ese archivo no es un progreso válido.",
     savedHere: "Tu progreso se guarda en este navegador. Expórtalo para llevarlo a otro.",
-    ccDownload: "Descargando el compilador de C", ccInit: "Preparando el compilador…", ccOnce: "solo la primera vez", ccFail: "No se pudo cargar el compilador de C",
+    ccDownload: "Descargando el compilador", ccInit: "Preparando el entorno…", ccOnce: "solo la primera vez", ccFail: "No se pudo cargar el compilador",
     courseDown: "No se pudo cargar el curso. Recarga la página.", backSite: "tanodev",
   },
   en: {
@@ -71,7 +71,7 @@ const T = {
     locked: "Locked: solve the previous one first.", streakTitle: "Days in a row", goalTitle: "Daily goal",
     original: "original", easy: "easy", medium: "medium", hard: "hard", serverDown: "Can't reach the server. Is python3 server.py running?",
     keysHint: "⌘/Ctrl + Enter", backToEx: "Back", darkMode: "Dark mode", lightMode: "Light mode",
-    newEx: "new", optional: "optional", optionalN: "optional", homeTitle: "What do you want to learn today?", homeSub: "Pick a track. XP, streak and daily goal are shared: switch whenever you like.", tracksCrumb: "Tracks", levelsN: "levels", exercisesN: "exercises", continueBtn: "Continue", nextUp: "Next", trackDone: "Track completed!", tocTitle: "Levels", example: "Example", exIn: "Input:", exOut: "Output:", exWhy: "Explanation:", tocOpen: "Level index", basic: "basics", stageLearn: "Learn the category", stageLearnSub: "Small pieces: one idea each", stagePractice: "Category exercises", stagePracticeSub: "Combine the pieces to solve real problems", buildsTitle: "Pieces you combine here", usedInTitle: "This piece is used in", bigoTime: "Time", bigoSpace: "Memory", bigoTarget: "Target", bigoPerOp: "per operation",
+    language: "Language", newEx: "new", optional: "optional", optionalN: "optional", homeTitle: "What do you want to learn today?", homeSub: "Pick a track. XP, streak and daily goal are shared: switch whenever you like.", tracksCrumb: "Tracks", levelsN: "levels", exercisesN: "exercises", continueBtn: "Continue", nextUp: "Next", trackDone: "Track completed!", tocTitle: "Levels", example: "Example", exIn: "Input:", exOut: "Output:", exWhy: "Explanation:", tocOpen: "Level index", basic: "basics", stageLearn: "Learn the category", stageLearnSub: "Small pieces: one idea each", stagePractice: "Category exercises", stagePracticeSub: "Combine the pieces to solve real problems", buildsTitle: "Pieces you combine here", usedInTitle: "This piece is used in", bigoTime: "Time", bigoSpace: "Memory", bigoTarget: "Target", bigoPerOp: "per operation",
     bigoOk: "Meets the target", bigoWorse: "Worse than the target: the big tests may time out",
     bigoBetter: "Better than the target", splitTip: "Drag to resize the test panel. Double-click to collapse or expand it.", bigoTip: "Automatic estimate from the code's structure (loops, recursion, calls). Click a line to jump to it.",
     bn_loop: "loop over the input", bn_log: "halves the problem (log n)", bn_amortized: "amortized: each element enters and leaves once",
@@ -82,7 +82,7 @@ const T = {
     line: "line",
     exportProgress: "Export progress", importProgress: "Import progress", importDone: "Progress imported", importBad: "That file isn't a valid progress file.",
     savedHere: "Your progress is saved in this browser. Export it to take it elsewhere.",
-    ccDownload: "Downloading the C compiler", ccInit: "Preparing the compiler…", ccOnce: "first time only", ccFail: "Couldn't load the C compiler",
+    ccDownload: "Downloading the compiler", ccInit: "Preparing the environment…", ccOnce: "first time only", ccFail: "Couldn't load the compiler",
     courseDown: "Couldn't load the course. Reload the page.", backSite: "tanodev",
   },
 };
@@ -94,14 +94,27 @@ if (WEB) {
   T.es.n_abort = "El programa abortó: comportamiento indefinido (desbordamiento de entero, desplazamiento…) o abort(). Mira la salida de error abajo.";
   T.en.n_abort = "The program aborted: undefined behaviour (integer overflow, bad shift…) or abort(). See the error output below.";
 }
-let PRELUDE = "";
+let PRELUDES = {};
+// Programming languages an exercise can be solved in. "c" is the exercise itself; the others come
+// from ex.langs[l] (starter, tests, solution… and optionally a rewritten title/statement/hints).
+const PLANG = {
+  c:    { name: "C",      file: "solucion.c",    mode: "text/x-csrc",   info: "C11" },
+  cpp:  { name: "C++",    file: "solucion.cpp",  mode: "text/x-c++src", info: "C++17" },
+  py:   { name: "Python", file: "solucion.py",   mode: "python",        info: "Python 3" },
+  java: { name: "Java",   file: "Solution.java", mode: "text/x-java",   info: "Java 17" },
+};
+const supports = (ex, l) => l === "c" || !!ex.langs?.[l];
+const plangOf = (ex) => (supports(ex, S.settings.plang) ? S.settings.plang : "c");
+/** The exercise as seen in language l: the port's fields over the C ones. */
+const exFor = (ex, l = plangOf(ex)) => (l === "c" || !ex.langs?.[l] ? ex : { ...ex, header: "", helpers: "", ...ex.langs[l] });
+const codeKey = (ex, l) => (l === "c" ? ex.id : `${ex.id}@${l}`);
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const t = (k) => T[S.settings.lang][k] ?? k;
 const L = (obj) => (obj && typeof obj === "object" ? obj[S.settings.lang] ?? obj.es : obj ?? "");
 
 // ------------------------------------------------------------------ state
-const DEFAULT = { xp: 0, streak: { count: 0, last: null }, days: {}, done: {}, code: {}, attempts: {}, hintsShown: {}, seen: {}, settings: { lang: "es", unlockAll: false, goal: 50 } };
+const DEFAULT = { xp: 0, streak: { count: 0, last: null }, days: {}, done: {}, code: {}, attempts: {}, hintsShown: {}, seen: {}, settings: { lang: "es", unlockAll: false, goal: 50, plang: "c" } };
 let S = structuredClone(DEFAULT);
 let TRACKS = [], TRACK = null, COURSE = [], FLAT = [], MAIN = [];
 function setTrack(id) {
@@ -118,12 +131,12 @@ let saveTimer = null;
 
 // Progress can come from localStorage, the server or an imported file, and parts of it
 // end up in HTML: keep only well-typed values (numbers, known strings, plain ids).
-const ID_RE = /^[\w-]{1,80}$/, DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ID_RE = /^[\w-]{1,80}$/, CODE_RE = /^[\w-]{1,80}(@(cpp|py|java))?$/, DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const num = (v, max = 1e9) => (Number.isFinite(v) && v >= 0 ? Math.min(Math.floor(v), max) : 0);
-function idMap(o, val) {
+function idMap(o, val, re = ID_RE) {
   const out = {};
   if (o && typeof o === "object" && !Array.isArray(o))
-    for (const [k, v] of Object.entries(o)) if (ID_RE.test(k)) { const x = val(v); if (x !== undefined) out[k] = x; }
+    for (const [k, v] of Object.entries(o)) if (re.test(k)) { const x = val(v); if (x !== undefined) out[k] = x; }
   return out;
 }
 function mergeState(x) {
@@ -135,7 +148,7 @@ function mergeState(x) {
   if (x.days && typeof x.days === "object")
     for (const [d, v] of Object.entries(x.days)) if (DAY_RE.test(d)) s.days[d] = num(v);
   s.done = idMap(x.done, (v) => (v && typeof v === "object" ? { at: num(v.at, 1e14), attempts: num(v.attempts, 1e6) } : undefined));
-  s.code = idMap(x.code, (v) => (typeof v === "string" && v.length < 200000 ? v : undefined));
+  s.code = idMap(x.code, (v) => (typeof v === "string" && v.length < 200000 ? v : undefined), CODE_RE);
   s.attempts = idMap(x.attempts, (v) => num(v, 1e6));
   s.hintsShown = idMap(x.hintsShown, (v) => num(v, 50));
   s.seen = idMap(x.seen, () => 1);
@@ -144,6 +157,7 @@ function mergeState(x) {
   s.settings.unlockAll = st.unlockAll === true;
   s.settings.goal = [20, 50, 100, 200].includes(+st.goal) ? +st.goal : 50;
   if (st.theme === "dark" || st.theme === "light") s.settings.theme = st.theme;
+  if (Object.hasOwn(PLANG, st.plang)) s.settings.plang = st.plang;
   if (typeof st.track === "string" && ID_RE.test(st.track)) s.settings.track = st.track;
   return s;
 }
@@ -190,16 +204,25 @@ const levelNo = (u) => COURSE.indexOf(u) + 1;
 const xpOf = (ex) => ex.xp || ({ basic: 5, easy: 10, medium: 20, hard: 40 }[ex.difficulty] ?? 10);
 
 // ------------------------------------------------------------------ markdown (small subset)
-const C_KW = /\b(int|long|char|bool|void|unsigned|const|static|struct|return|for|while|if|else|break|continue|sizeof|true|false|NULL|double|typedef|define|include|do|switch|case)\b/;
-function hlC(code) {
-  const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])')|\b(\d+[a-zA-Z]*)\b|\b([A-Za-z_]\w*)\b/g;
+const KW = {
+  c: "int long char bool void unsigned const static struct return for while if else break continue sizeof true false NULL double typedef define include do switch case float enum union short signed",
+  cpp: "int long char bool void unsigned const static struct class return for while if else break continue sizeof true false nullptr double typedef do switch case auto using namespace template typename new delete public private vector string float short signed",
+  java: "int long char boolean void byte short float double final static class interface return for while if else break continue true false null new do switch case public private protected this extends implements import var record enum throws throw try catch",
+  py: "def class return for while if elif else break continue True False None import from as in not and or is lambda pass with yield try except raise global nonlocal assert del",
+};
+const KWS = Object.fromEntries(Object.entries(KW).map(([k, v]) => [k, new Set(v.split(" "))]));
+function hlC(code, lang = "c") {
+  const kws = KWS[lang] || KWS.c;
+  const com = lang === "py" ? "#[^\\n]*" : "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/";
+  const str = lang === "py" ? "\"\"\"[\\s\\S]*?\"\"\"|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'" : "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])'";
+  const re = new RegExp(`(${com})|(${str})|\\b(\\d+[a-zA-Z]*)\\b|\\b([A-Za-z_]\\w*)\\b`, "g");
   let out = "", last = 0, m;
   while ((m = re.exec(code))) {
     out += esc(code.slice(last, m.index));
     if (m[1]) out += `<span class="c-com">${esc(m[1])}</span>`;
     else if (m[2]) out += `<span class="c-str">${esc(m[2])}</span>`;
     else if (m[3]) out += `<span class="c-num">${esc(m[3])}</span>`;
-    else out += C_KW.test(m[4]) && m[4].match(C_KW)[0] === m[4] ? `<span class="c-kw">${m[4]}</span>` : esc(m[4]);
+    else out += kws.has(m[4]) ? `<span class="c-kw">${m[4]}</span>` : esc(m[4]);
     last = re.lastIndex;
   }
   return out + esc(code.slice(last));
@@ -215,7 +238,7 @@ function md(src) {
       const lang = line.slice(3).trim(); const buf = []; i++;
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
       i++;
-      html += `<pre><code>${lang === "c" ? hlC(buf.join("\n")) : esc(buf.join("\n"))}</code></pre>`;
+      html += `<pre><code>${KWS[lang] ? hlC(buf.join("\n"), lang) : esc(buf.join("\n"))}</code></pre>`;
     } else if (/^#{2,3} /.test(line)) {
       const lvl = line.startsWith("### ") ? 3 : 2;
       html += `<h${lvl}>${inline(line.replace(/^#+ /, ""))}</h${lvl}>`; i++;
@@ -409,7 +432,7 @@ function renderTheory(unitId, backTo) {
   const back = backTo ? `#/ex/${backTo}` : mapHref();
   $("#app").innerHTML = `<div style="--unit:${u.color}">
     <div class="lesson-top"><a class="x-btn" href="${back}" aria-label="${esc(t("backMap"))}">✕</a></div>
-    <article class="reading prose"><div class="eyebrow">${t("level")} ${levelNo(u)} · ${esc(L(u.pattern))}</div>${md(L(u.theory))}</article>
+    <article class="reading prose"><div class="eyebrow">${t("level")} ${levelNo(u)} · ${esc(L(u.pattern))}</div>${md(L(u.langs?.[S.settings.plang]?.theory ?? u.theory))}</article>
     <div class="footer-bar"><div class="footer-inner"><span></span>
       <a class="btn" href="${backTo ? back : "#/ex/" + (u.exercises.find((e) => !isDone(e)) || u.exercises[0]).id}">${esc(backTo ? t("backToEx") : t("start"))} →</a></div></div>
   </div>`;
@@ -417,6 +440,12 @@ function renderTheory(unitId, backTo) {
 
 // ------------------------------------------------------------------ exercise
 let editor = null, running = false;
+/** Language picker of the editor: only the languages this exercise (and its track) has. */
+function langSelectHTML(ex, pl) {
+  const opts = (TRACK.langs || ["c"]).filter((l) => supports(ex, l));
+  if (opts.length < 2) return `<span>${esc(PLANG[pl].info)}</span>`;
+  return `<select id="plang" aria-label="${esc(t("language"))}">${opts.map((l) => `<option value="${l}" ${l === pl ? "selected" : ""}>${esc(PLANG[l].name)}</option>`).join("")}</select>`;
+}
 function renderExercise(id) {
   const ex = FLAT.find((e) => e.id === id);
   if (!ex) return go(mapHref());
@@ -424,6 +453,7 @@ function renderExercise(id) {
   if (isNew(ex)) { S.seen[ex.id] = 1; save(); }
   if (!isUnlocked(ex)) { toast(t("locked")); return go(mapHref()); }
   const u = unitOf(ex), idx = u.exercises.indexOf(ex);
+  const pl = plangOf(ex), vex = exFor(ex, pl);
   const pct = (req(u.exercises).filter(isDone).length / req(u.exercises).length) * 100;
   $("#app").innerHTML = `<div style="--unit:${u.color}">
     <div class="lesson-top"><a class="x-btn" href="${mapHref()}" aria-label="${esc(t("backMap"))}">✕</a><div class="bar"><i style="width:${pct}%"></i></div>
@@ -438,7 +468,7 @@ function renderExercise(id) {
         <div class="tab-body" id="tab-body"></div>
       </section>
       <section class="panel editor-panel">
-        <div class="editor-head"><span class="file">solucion.c</span><span>${WEB ? "C11 · clang → WebAssembly" : "C11 · clang · ASan"}</span><span class="spacer"></span>
+        <div class="editor-head"><span class="file">${esc(PLANG[pl].file)}</span>${langSelectHTML(ex, pl)}<span class="spacer"></span>
           <a class="btn ghost small" href="#/theory/${u.id}/${ex.id}">${esc(t("cheat"))}</a>
           <button class="btn ghost small" id="reset">${esc(t("reset"))}</button></div>
         <div class="bigo" id="bigo" title="${esc(t("bigoTip"))}"></div>
@@ -451,25 +481,27 @@ function renderExercise(id) {
       </section>
     </div></div>`;
 
-  const code = S.code[ex.id] ?? ex.starter;
+  const key = codeKey(ex, pl), code = S.code[key] ?? vex.starter;
   const wrap = $("#editor-wrap");
   if (window.CodeMirror) {
-    editor = CodeMirror(wrap, { value: code, mode: "text/x-csrc", lineNumbers: true, indentUnit: 4, tabSize: 4, matchBrackets: true,
+    editor = CodeMirror(wrap, { value: code, mode: PLANG[pl].mode, lineNumbers: true, indentUnit: 4, tabSize: 4, matchBrackets: true,
       autoCloseBrackets: true, styleActiveLine: true, extraKeys: { "Ctrl-Enter": () => run(ex), "Cmd-Enter": () => run(ex),
         Tab: (cm) => cm.somethingSelected() ? cm.indentSelection("add") : cm.replaceSelection("    ") } });
-    editor.on("change", () => { S.code[ex.id] = editor.getValue(); save(); scheduleBigO(ex); });
+    editor.on("change", () => { S.code[key] = editor.getValue(); save(); scheduleBigO(ex); });
     setTimeout(() => editor.refresh(), 0);
   } else {
     const ta = document.createElement("textarea"); ta.value = code; ta.spellcheck = false; wrap.appendChild(ta);
-    ta.addEventListener("input", () => { S.code[ex.id] = ta.value; save(); scheduleBigO(ex); });
+    ta.addEventListener("input", () => { S.code[key] = ta.value; save(); scheduleBigO(ex); });
     ta.addEventListener("keydown", (e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run(ex); });
     editor = { getValue: () => ta.value, setValue: (v) => (ta.value = v), addLineClass() {}, removeLineClass() {}, lineCount: () => 0, focus: () => ta.focus() };
   }
   $("#run").onclick = () => run(ex);
-  $("#reset").onclick = () => { if (confirm(t("resetConfirm"))) { editor.setValue(ex.starter); delete S.code[ex.id]; save(); } };
+  $("#reset").onclick = () => { if (confirm(t("resetConfirm"))) { editor.setValue(vex.starter); delete S.code[key]; save(); } };
+  const sel = $("#plang");
+  if (sel) sel.onchange = () => { S.settings.plang = sel.value; save(); renderExercise(ex.id); };
   document.querySelectorAll(".tab").forEach((b) => (b.onclick = () => showTab(ex, b.dataset.tab)));
   initSplit();
-  if (WEB) watchCompiler();
+  if (WEB) watchCompiler(pl);
   updateBigO(ex);
   showTab(ex, "desc");
   if (isDone(ex)) showNext(ex);
@@ -479,6 +511,7 @@ function scheduleBigO(ex) { clearTimeout(bigoTimer); bigoTimer = setTimeout(() =
 function updateBigO(ex) {
   const box = $("#bigo");
   if (!box || !window.BigO) return;
+  if (plangOf(ex) !== "c") { box.className = "bigo"; box.innerHTML = ""; return; }   // the estimator reads C
   let r = null;
   try { r = BigO.analyze(editor.getValue(), BigO.entries(ex.starter)); } catch (e) { r = null; }
   if (!r) { box.innerHTML = ""; return; }
@@ -525,7 +558,8 @@ function examplesHTML(ex) {
 }
 function showTab(ex, tab) {
   document.querySelectorAll(".tab").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === tab));
-  const body = $("#tab-body"), u = unitOf(ex);
+  const body = $("#tab-body"), u = unitOf(ex), pl = plangOf(ex), orig = ex;
+  ex = exFor(ex, pl);
   if (tab === "desc") {
     body.innerHTML = `<h1>${esc(L(ex.title))}</h1>
       <div class="meta-row"><span class="chip"><span class="diff ${ex.difficulty}"></span>${t(ex.difficulty)}</span>
@@ -539,14 +573,14 @@ function showTab(ex, tab) {
     const hints = L(ex.hints) || [], shown = S.hintsShown[ex.id] || 0;
     body.innerHTML = hints.slice(0, shown).map((h, i) => `<div class="hint"><b>${t("hint")} ${i + 1}/${hints.length}</b>${inline(h)}</div>`).join("") +
       (shown < hints.length ? `<button class="btn ghost small" id="more-hint">💡 ${esc(t("showHint"))} (${shown + 1}/${hints.length})</button>` : `<p>${esc(t("noMoreHints"))}</p>`);
-    const b = $("#more-hint"); if (b) b.onclick = () => { S.hintsShown[ex.id] = shown + 1; save(); showTab(ex, "hints"); };
+    const b = $("#more-hint"); if (b) b.onclick = () => { S.hintsShown[ex.id] = shown + 1; save(); showTab(orig, "hints"); };
   } else {
     const can = isDone(ex) || (S.attempts[ex.id] || 0) >= 3;
     body.innerHTML = can ? `<p>${esc(t("solutionWarn"))}</p><button class="btn ghost small" id="show-sol">${esc(t("showSolution"))}</button><div id="sol"></div>` : `<p>🔒 ${esc(t("solutionLocked"))}</p>`;
     const b = $("#show-sol");
     if (b) b.onclick = async () => {
-      const r = WEB ? { solution: ex.solution } : await fetch(`/api/solution/${ex.id}`).then((r) => r.json());
-      $("#sol").innerHTML = `<div class="prose"><pre><code>${hlC(r.solution || "")}</code></pre></div>`; b.remove();
+      const r = WEB ? { solution: ex.solution } : await fetch(`/api/solution/${ex.id}?lang=${pl}`).then((r) => r.json());
+      $("#sol").innerHTML = `<div class="prose"><pre><code>${hlC(r.solution || "", pl)}</code></pre></div>`; b.remove();
     };
   }
 }
@@ -584,21 +618,22 @@ function initSplit() {
   });
 }
 
-async function run(ex) {
+async function run(orig) {
   if (running) return;
   running = true;
+  const pl = plangOf(orig), ex = exFor(orig, pl);
   const btn = $("#run"), status = $("#run-status"), res = $("#results");
   btn.disabled = true; status.textContent = t("running");
-  if (WEB && !CRunner.ready) {
-    const off = CRunner.onProgress((p) => { if (p.phase === "download") status.textContent = `${t("ccDownload")} · ${Math.round((100 * p.done) / p.total)}%`; else if (p.phase === "init") status.textContent = t("ccInit"); else status.textContent = t("running"); });
-    CRunner.prefetch();
+  if (WEB && !CRunner.ready(pl)) {
+    const off = CRunner.onProgress((p, name) => { if (name !== CRunner.engine(pl)) return; if (p.phase === "download") status.textContent = `${t("ccDownload")} · ${Math.round((100 * p.done) / p.total)}%`; else if (p.phase === "init") status.textContent = t("ccInit"); else status.textContent = t("running"); });
+    CRunner.prefetch(pl);
     var stopWatch = off;
   }
   markedLines.forEach((l) => editor.removeLineClass(l, "background", "err-line")); markedLines = [];
   let r;
   try {
-    r = WEB ? await CRunner.run(ex, editor.getValue(), PRELUDE)
-      : await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: ex.id, code: editor.getValue() }) }).then((x) => x.json());
+    r = WEB ? await CRunner.run(ex, editor.getValue(), PRELUDES, pl)
+      : await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: ex.id, code: editor.getValue(), lang: pl }) }).then((x) => x.json());
   } catch { r = null; }
   running = false; btn.disabled = false;
   if (typeof stopWatch === "function") stopWatch();
@@ -607,10 +642,10 @@ async function run(ex) {
   status.textContent = `${S.attempts[ex.id]} ${t("attempts")}`;
   if (r.error) { res.innerHTML = `<div class="compile-err">${esc(r.error)}</div>`; return; }
   if (!r.ok) {
-    const tip = /tests\.c:\d+/.test(r.compiler) && !/solucion\.c:\d+:\d+: error/.test(r.compiler) ? `<span class="tip">${esc(t("tipSignature"))}</span>` : "";
+    const tip = /tests\.(?:cpp?|java):\d+/.test(r.compiler) && !/(?:solucion\.cpp?:\d+:\d+: error|Solution\.java:\d+)/.test(r.compiler) ? `<span class="tip">${esc(t("tipSignature"))}</span>` : "";
     res.innerHTML = `<div class="res-sum ko">✕ ${esc(t("compileError"))}</div><div class="compile-err">${tip}${esc(r.compiler)}</div>`;
-    for (const m of r.compiler.matchAll(/solucion\.c:(\d+):\d+: error/g)) {
-      const ln = +m[1] - 1; if (ln < editor.lineCount()) { editor.addLineClass(ln, "background", "err-line"); markedLines.push(ln); }
+    for (const m of r.compiler.matchAll(/(?:solucion\.cpp?:(\d+):\d+: error|Solution\.java:(\d+): error|solucion\.py", line (\d+))/g)) {
+      const ln = +(m[1] || m[2] || m[3]) - 1; if (ln >= 0 && ln < editor.lineCount()) { editor.addLineClass(ln, "background", "err-line"); markedLines.push(ln); }
     }
     save(); return;
   }
@@ -625,14 +660,14 @@ async function run(ex) {
   if (r.stderr && !r.solved) html += `<details class="t-row"><summary><span class="t-badge bad">stderr</span><span>${esc(t("stderr"))}</span></summary><div class="t-out">${esc(r.stderr)}</div></details>`;
   res.innerHTML = html;
   if (r.solved && !isDone(ex)) {
-    S.done[ex.id] = { at: Date.now(), attempts: S.attempts[ex.id] };
+    S.done[ex.id] = { at: Date.now(), attempts: S.attempts[ex.id] };   // solved in any language counts
     awardXP(xpOf(ex) + (S.attempts[ex.id] === 1 ? 5 : 0));
     confetti();
-    showTab(ex, "desc");
-    const u = unitOf(ex);
+    showTab(orig, "desc");
+    const u = unitOf(orig);
     if (!ex.optional && req(u.exercises).every(isDone)) return go(`#/done/${ex.id}`);
     toast(`${t("exDone")} +${xpOf(ex) + (S.attempts[ex.id] === 1 ? 5 : 0)} XP`);
-    showNext(ex);
+    showNext(orig);
   } else save();
 }
 function nextOf(ex) { const i = FLAT.indexOf(ex); return FLAT[i + 1] || null; }
@@ -684,19 +719,19 @@ function initWebRouter() {
 }
 // Compiler download progress, shown in the run row until clang is ready.
 let unwatch = null;
-function watchCompiler() {
-  if (!navigator.connection?.saveData) CRunner.prefetch();
+function watchCompiler(pl = "c") {
+  if (!navigator.connection?.saveData) CRunner.prefetch(pl);
   if (unwatch) unwatch();
-  const show = (p) => {
+  const show = (p, name) => {
     const st = $("#run-status");
-    if (!st || running) return;
+    if (!st || running || (name && name !== CRunner.engine(pl))) return;
     if (p.phase === "download") st.textContent = `${t("ccDownload")} · ${(p.done / 1048576).toFixed(0)}/${(p.total / 1048576).toFixed(0)} MB (${t("ccOnce")})`;
     else if (p.phase === "init") st.textContent = t("ccInit");
     else if (p.phase === "error") st.textContent = t("ccFail");
     else if (p.phase === "ready" && /MB|…/.test(st.textContent)) st.textContent = "";
   };
   unwatch = CRunner.onProgress(show);
-  show(CRunner.progress);
+  show(CRunner.progress(pl));
 }
 function route() {
   const h = routePath().split("/");
@@ -721,7 +756,7 @@ async function boot() {
     }
     try {
       const data = await fetch("course.json").then((r) => r.json());
-      PRELUDE = data.prelude;
+      PRELUDES = data.preludes;
       TRACKS = data.tracks.sort((a, b) => (a.order ?? 9) - (b.order ?? 9));
     } catch { $("#app").innerHTML = `<div class="loading">${esc(T.es.courseDown)}<br>${esc(T.en.courseDown)}</div>`; return; }
     initWebRouter();

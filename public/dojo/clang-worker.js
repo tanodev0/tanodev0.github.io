@@ -67,7 +67,7 @@ onmessage = async ({ data }) => {
   if (data.type === "compile") {
     try {
       await load();
-      const r = await compile(runClang, buildSource(data.prelude, data.ex, data.code));
+      const r = await compile(runClang, buildSource(data.prelude, data.ex, data.code, data.lang), data.lang);
       postMessage({ type: "compiled", id: data.id, ...r }, r.wasm ? [r.wasm.buffer] : []);
     } catch (e) {
       postMessage({ type: "compiled", id: data.id, ok: false, fatal: true, compiler: String(e && e.message || e) });

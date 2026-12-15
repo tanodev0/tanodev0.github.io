@@ -3,4 +3,5 @@ dist/
 .DS_Store
 .claude/
 skills-lock.json
-public/c-course/clang/
+public/dojo/clang/
+public/dojo/pyodide/

@@ -8,27 +8,37 @@ export const CFLAGS = [
   "-Wl,-z,stack-size=8388608", "-Wl,--stack-first",
 ];
 
-/** Same layout as server.py build_source(), so line numbers match. */
-export function buildSource(prelude, ex, code) {
+// C++: libc++ with exceptions off, bounds-checked containers (hardening traps → "abort").
+export const CXXFLAGS = [
+  "-std=c++17", "-O1", "-Wall", "-Wextra", "-Wno-unused-parameter", "-Wno-unused-function", "-Wno-sign-compare",
+  "-fno-exceptions", "-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_FAST",
+  "-fsanitize=undefined", "-fsanitize-minimal-runtime", "-fno-sanitize-recover=undefined",
+  "-Wl,-z,stack-size=8388608", "-Wl,--stack-first",
+];
+
+/** Same layout as server.py build_source(), so line numbers match. For C++ pass the C++ prelude. */
+export function buildSource(prelude, ex, code, lang = "c") {
   return [
     prelude, "\n",
     ex.header || "", "\n",
-    '#line 1 "solucion.c"\n', code, "\n",
+    lang === "cpp" ? '#line 1 "solucion.cpp"\n' : '#line 1 "solucion.c"\n', code, "\n",
     '#line 1 "tests.c"\n', ex.helpers || "", "\n",
     "static void run_tests(void) {\n", ex.tests || "", "\n}\n",
     "int main(void) { run_tests(); __t_finish(); return 0; }\n",
   ].join("");
 }
 
-const cleanDiag = (s) => s.replace(/\/tmp\/main-[\w]+\.o/g, "main.o").replace(/main\.c:/g, "main.c:");
+const cleanDiag = (s) => s.replace(/\/tmp\/main-[\w]+\.o/g, "main.o");
 
 /** runClang comes from @yowasp/clang. Returns {ok, wasm, warnings} or {ok: false, compiler}. */
-export async function compile(runClang, source) {
+export async function compile(runClang, source, lang = "c") {
   const dec = new TextDecoder();
   let diag = "";
   const sink = (bytes) => { if (bytes) diag += dec.decode(bytes, { stream: true }); };
   try {
-    const out = await runClang(["clang", ...CFLAGS, "main.c", "-o", "main.wasm"], { "main.c": source },
+    const cpp = lang === "cpp";
+    const out = await runClang([cpp ? "clang++" : "clang", ...(cpp ? CXXFLAGS : CFLAGS), cpp ? "main.cpp" : "main.c", "-o", "main.wasm"],
+      { [cpp ? "main.cpp" : "main.c"]: source },
       { stdout: sink, stderr: sink, fetchProgress: () => {} });
     return { ok: true, wasm: out["main.wasm"], warnings: cleanDiag(diag) };
   } catch (e) {
@@ -235,3 +245,55 @@ function concat(chunks) {
   return outb;
 }
 const unesc = (s) => s.replace(/\\x7c/g, "|");
+
+/**
+ * Incremental parser of the text protocol the Python and Java harnesses print
+ * (@@@D detail, @@@E error, @@@R result, @@@C compile error, @@@N end), same as server.py
+ * parse_output(). feed() takes chunks of text; onTest(r) fires for each finished test.
+ */
+export function parseProtocol(onTest, onStart = () => {}) {
+  let buf = "", details = [], other = [], errs = [], n = 0;
+  const unescape = (s) => s.replace(/\\n/g, "\n").replace(/\\x7c/g, "|");
+  const state = { compileError: null };
+  function line(l) {
+    if (l.startsWith("@@@E|")) errs.push(unescape(l.slice(5)));
+    else if (l.startsWith("@@@D|")) {
+      const p = l.slice(5).split("|");
+      while (p.length < 4) p.push("");
+      details.push({ kind: p[0], expr: p[1], expected: p[2], got: p[3] });
+    } else if (l.startsWith("@@@C|")) state.compileError = unescape(l.slice(5));
+    else if (l.startsWith("@@@N|")) { /* end marker */ }
+    else if (l.startsWith("@@@S|")) { const [, idx, secs, name] = l.split("|"); onStart({ idx: +idx, secs: +secs, name: name.replace(/\\x7c/g, "|") }); }
+    else if (l.startsWith("@@@R|")) {
+      const [, status, name, ms] = l.split("|");
+      onTest({ name: name.replace(/\\x7c/g, "|"), status, ms: Math.round(+ms || 0), details, output: other.join("\n").replace(/^\n+|\n+$/g, ""), stderr: errs.join("\n") });
+      details = []; other = []; errs = []; n++;
+    } else other.push(l);
+  }
+  return {
+    feed(text) { buf += text; let i; while ((i = buf.indexOf("\n")) >= 0) { line(buf.slice(0, i)); buf = buf.slice(i + 1); } },
+    end() { if (buf) { line(buf); buf = ""; } },
+    get compileError() { return state.compileError; },
+    get count() { return n; },
+  };
+}
+
+const JAVA_IMPORTS = "import java.util.*; import java.util.function.*; import java.util.stream.*;";
+
+/** Same layout as server.py build_source() for Java: line 1 is the imports, then the learner's code. */
+export function buildJavaSource(prelude, ex, code) {
+  const userLines = code.split("\n").length;
+  return [
+    JAVA_IMPORTS, "\n", code, "\n",
+    prelude, "\n", ex.header || "", "\n",
+    "public class Main extends __T {\n", ex.helpers || "", "\n",
+    "public static void main(String[] __a) {\n__userLines = ", String(userLines), ";\n",
+    ex.tests || "", "\n",
+    "__run(__a.length > 0 ? Integer.parseInt(__a[0]) : 0);\nSystem.exit(0);\n}\n}\n",
+  ].join("");
+}
+
+/** javac messages: Main.java line N is Solution.java line N-1 (the imports take line 1). */
+export function javaDiag(text, userLines) {
+  return text.replace(/(?:\S*\/)?Main\.java:(\d+):/g, (m, n) => (+n >= 2 && +n <= userLines + 1 ? `Solution.java:${n - 1}:` : `tests.java:${n}:`));
+}
