@@ -103,8 +103,8 @@ const PLANG = {
   py:   { name: "Python", file: "solucion.py",   mode: "python",        info: "Python 3" },
   java: { name: "Java",   file: "Solution.java", mode: "text/x-java",   info: "Java 17" },
 };
-const supports = (ex, l) => l === "c" || !!ex.langs?.[l];
-const plangOf = (ex) => (supports(ex, S.settings.plang) ? S.settings.plang : "c");
+const supports = (ex, l) => (l === "c" && !ex.only) || !!ex.langs?.[l];
+const plangOf = (ex) => (supports(ex, S.settings.plang) ? S.settings.plang : ex.only || "c");
 /** The exercise as seen in language l: the port's fields over the C ones. */
 const exFor = (ex, l = plangOf(ex)) => (l === "c" || !ex.langs?.[l] ? ex : { ...ex, header: "", helpers: "", ...ex.langs[l] });
 const codeKey = (ex, l) => (l === "c" ? ex.id : `${ex.id}@${l}`);
@@ -330,7 +330,7 @@ function renderMap() {
   const cur = currentEx();
   let html = `<div class="map">
     <section class="hero">
-      <div><a class="crumb" href="#/">← ${esc(t("tracksCrumb"))}</a><h1>${esc(L(TRACK.title))} <code>/* C */</code></h1><p>${esc(L(TRACK.sub))}</p></div>
+      <div><a class="crumb" href="#/">← ${esc(t("tracksCrumb"))}</a><h1>${esc(L(TRACK.title))} <code>/* ${TRACK.only ? PLANG[TRACK.only].name : "C"} */</code></h1><p>${esc(L(TRACK.sub))}</p></div>
       <div class="hero-meter"><b>${done}/${total}</b>${esc(t("solved"))}</div>
     </section>`;
   COURSE.forEach((u, ui) => {

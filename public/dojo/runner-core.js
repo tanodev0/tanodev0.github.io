@@ -278,7 +278,7 @@ export function parseProtocol(onTest, onStart = () => {}) {
   };
 }
 
-const JAVA_IMPORTS = "import java.util.*; import java.util.function.*; import java.util.stream.*;";
+const JAVA_IMPORTS = "import java.util.*; import java.util.function.*; import java.util.stream.*; import java.util.concurrent.*; import java.util.concurrent.atomic.*; import java.util.concurrent.locks.*;";
 
 /** Same layout as server.py build_source() for Java: line 1 is the imports, then the learner's code. */
 export function buildJavaSource(prelude, ex, code) {
